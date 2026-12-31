@@ -22,7 +22,7 @@
         <input type="text" readonly :value="link" aria-label="{{ _('Invite link') }}" data-testid="sharing-invite-link"
                class="flex-1 min-w-48 bg-shelf-bg border border-shelf-border rounded-lg px-3 py-2 text-xs font-mono">
         <button type="button" @click="copy" data-testid="sharing-copy-link"
-                class="px-3 py-2 bg-shelf-accent text-white rounded-lg text-sm hover:bg-shelf-accent2 transition-colors">
+                class="px-4 py-2 bg-shelf-accent text-white rounded-lg text-sm hover:bg-shelf-accent2 transition-colors">
             <span x-show="!copied">{{ _('Copy link') }}</span>
             <span x-show="copied" x-cloak data-testid="sharing-copied">{{ _('Copied') }}</span>
         </button>
@@ -52,7 +52,7 @@
                data-testid="sharing-invite-days" class="w-24 bg-shelf-bg border border-shelf-border rounded-lg px-3 py-2 text-sm">
     </div>
     <button type="submit" data-testid="sharing-invite-create"
-            class="px-3 py-2 bg-shelf-accent text-white rounded-lg text-sm hover:bg-shelf-accent2 transition-colors">{{ _('Create invite') }}</button>
+            class="px-4 py-2 bg-shelf-accent text-white rounded-lg text-sm hover:bg-shelf-accent2 transition-colors">{{ _('Create invite') }}</button>
 </form>
 
 {% if invites %}
@@ -69,7 +69,7 @@
                 aria-label="{{ _('Revoke') }}: {{ _(role_labels[i.role]) }}{% if i.label %}, {{ i.label }}{% endif %}"
                 hx-post="{{ base_path }}/api/library/invites/{{ i.id }}/revoke"
                 hx-target="#sharing-invites" hx-swap="innerHTML"
-                class="px-3 py-1.5 border border-shelf-border rounded-lg text-sm text-shelf-muted hover:text-shelf-strong hover:bg-shelf-hover transition-colors">{{ _('Revoke') }}</button>
+                class="px-4 py-2 border border-shelf-border rounded-lg text-sm text-shelf-muted hover:text-shelf-strong hover:bg-shelf-hover transition-colors">{{ _('Revoke') }}</button>
     </li>
     {% endfor %}
 </ul>

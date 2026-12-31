@@ -11,6 +11,7 @@
     Focus (G188): each button keeps its id over the swap, Remove and Put back
     share one, and data-busy-keep-enabled stops the busy listener from disabling
     the button first. `take_focus` is for a box whose row is gone. -#}
+{% from "fragments/icon.html" import icon -%}
 <li id="trip-row-{{ row.id }}" data-testid="trip-row-{{ row.id }}" class="flex items-center gap-2 bg-shelf-card border border-shelf-border rounded-lg px-2 py-2 transition-opacity has-[[aria-busy=true]]:opacity-50">
     {% if row.off %}
     <p class="min-w-0 flex-1 px-2 text-sm text-shelf-muted wrap-anywhere">{{ _('Not on the list: %(title)s', title=row.name) }}</p>
@@ -25,7 +26,7 @@
             hx-sync="closest li:drop" hx-target="#trip-row-{{ row.id }}" hx-swap="outerHTML" role="checkbox" aria-checked="{{ 'true' if row.packed else 'false' }}"
             aria-label="{{ _('Packed: %(title)s', title=row.name) }}"
             class="group inline-flex items-center justify-center shrink-0 w-11 h-11 rounded-lg hover:bg-shelf-hover transition-colors">
-        <span aria-hidden="true" class="inline-flex items-center justify-center w-6 h-6 rounded-sm border text-sm font-bold group-aria-busy:hidden {% if row.packed %}bg-shelf-accent border-shelf-accent text-white{% else %}border-shelf-muted{% endif %}">{% if row.packed %}&#10003;{% endif %}</span>
+        <span aria-hidden="true" class="inline-flex items-center justify-center w-6 h-6 rounded-sm border group-aria-busy:hidden {% if row.packed %}bg-shelf-accent border-shelf-accent text-white{% else %}border-shelf-muted{% endif %}">{% if row.packed %}{{ icon("check", "size-4") }}{% endif %}</span>
     </button>
     <div class="min-w-0 flex-1">
         <a href="{{ base_path }}/item/{{ row.id }}" class="text-sm font-medium {{ 'text-shelf-muted' if row.packed else 'text-shelf-text' }} hover:text-shelf-accent wrap-anywhere">{{ row.title }}</a>

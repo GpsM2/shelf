@@ -27,7 +27,7 @@
 {%- set code = error.code if error else "" %}
 {%- set field = "bg-shelf-bg border border-shelf-border rounded-lg px-2 py-1 text-sm text-shelf-text focus:ring-1 focus:ring-shelf-accent outline-hidden" %}
 <div id="item-copies" class="col-span-2 border border-shelf-border rounded-lg p-3 bg-shelf-bg/40">
-    <p id="departure-heading" class="text-xs font-semibold uppercase tracking-wider text-shelf-muted mb-2">
+    <p id="departure-heading" class="text-sm font-medium text-shelf-muted mb-2">
         {%- if correcting %}{{ _('Copy #%(n)s: correct the departure', n=copy.copy_number) }}
         {%- elif copy %}{{ _('Copy #%(n)s has left', n=copy.copy_number) }}
         {%- else %}{{ _('This item has left') }}{% endif -%}
@@ -65,11 +65,11 @@
         {%- endif %}
         <div class="flex flex-wrap items-center gap-2">
             <button type="submit" data-testid="departure-save"{% if error %} autofocus{% endif %}
-                    class="px-3 py-1 bg-shelf-accent/20 text-shelf-accent2 rounded-lg text-xs hover:bg-shelf-accent/30 transition-colors">{{ _('Save') if correcting else _('Record') }}</button>
+                    class="px-3 py-2 bg-shelf-accent/20 text-shelf-accent2 rounded-lg text-xs hover:bg-shelf-accent/30 transition-colors">{{ _('Save') if correcting else _('Record') }}</button>
             <button type="button" data-testid="departure-cancel"
                     hx-get="{{ base_path }}/api/items/{{ item_id }}/copies{% if copy %}?copy={{ copy.id }}{% endif %}"
                     hx-target="#item-copies" hx-swap="outerHTML"
-                    class="px-3 py-1 bg-shelf-card border border-shelf-border text-shelf-text rounded-lg text-xs hover:bg-shelf-hover transition-colors">{{ _('Cancel') }}</button>
+                    class="px-3 py-2 bg-shelf-card border border-shelf-border text-shelf-text rounded-lg text-xs hover:bg-shelf-hover transition-colors">{{ _('Cancel') }}</button>
             {%- if error %}
             <p role="alert" id="departure-error" data-testid="departure-error" class="text-sm text-shelf-error">{{ error.message }}</p>
             {%- endif %}

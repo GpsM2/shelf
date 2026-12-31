@@ -74,7 +74,7 @@
         </div>
         <div class="bg-shelf-card rounded-xl border border-shelf-border overflow-hidden">
             <table class="w-full text-sm">
-                <thead class="bg-shelf-hover text-shelf-muted text-xs uppercase">
+                <thead class="bg-shelf-hover text-shelf-muted text-xs">
                     <tr>
                         <th class="px-3 py-3 text-left w-10"></th>
                         <th class="px-3 py-3 text-left">{{ _('Title') }}</th>
@@ -99,7 +99,7 @@
                         <td class="px-3 py-1.5 text-right font-mono">
                             {% if item.effective_value is not none %}{{ item.effective_value|money }}{% else %}&mdash;{% endif %}
                             {% if item.manual_value is not none %}
-                            <span class="ml-1 px-1.5 py-0.5 rounded-sm text-[10px] font-sans font-semibold uppercase tracking-wide bg-shelf-accent2/10 text-shelf-accent2" title="{{ _('Owner-declared value') }}">{{ _('manual') }}</span>
+                            <span class="ml-1 px-1.5 py-0.5 rounded-sm text-[11px] font-sans font-medium bg-shelf-accent2/10 text-shelf-accent2" title="{{ _('Owner-declared value') }}">{{ _('manual') }}</span>
                             {% endif %}
                         </td>
                     </tr>

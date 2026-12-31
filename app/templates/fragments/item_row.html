@@ -1,3 +1,4 @@
+{% from "fragments/icon.html" import icon -%}
 {# One Browse list-view row. Cells derive from app/browse_columns.py, in the
    same loop order as item_grid.html's <thead>, so a column cannot exist in one
    file and not the other -- the drift this registry was created to end.
@@ -30,7 +31,7 @@
     <td x-show="selectMode" data-col="select" class="px-3 py-2 w-8">
         <div class="w-5 h-5 rounded-sm border-2 flex items-center justify-center text-xs"
              :class="selectedIds.includes({{ item.id }}) ? 'bg-shelf-accent border-shelf-accent text-white' : 'border-shelf-border'">
-            <span aria-hidden="true" x-show="selectedIds.includes({{ item.id }})">&#10003;</span>
+            <span x-show="selectedIds.includes({{ item.id }})">{{ icon("check", "size-3") }}</span>
         </div>
     </td>
     {%- elif col.name == 'cover' %}
@@ -39,7 +40,7 @@
         <img src="{{ base_path }}/{{ item.cover_path }}" alt="" class="w-8 max-w-none h-12 object-cover rounded-sm" loading="lazy" data-cover-shape="{{ cover_shape(item.media_type) }}">
         {% else %}
         <div class="w-8 h-12 bg-shelf-hover rounded-sm flex items-center justify-center">
-            <svg class="w-4 h-4 text-shelf-muted" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/></svg>
+            <span class="text-shelf-muted">{{ icon("book", "size-4") }}</span>
         </div>
         {% endif %}
     </td>
@@ -49,23 +50,23 @@
             {#- Private leads the title: the title truncates at max-w-xs, so a badge
                 after it sits past a 390px viewport (diff review claude-DR4). -#}
             {% if item.visibility == 'private' %}
-            <span class="px-1.5 py-0.5 rounded-sm text-[10px] font-medium bg-shelf-border text-shelf-text shrink-0" data-testid="private-badge">{{ _('Private') }}</span>
+            <span class="px-1.5 py-0.5 rounded-sm text-[11px] font-medium bg-shelf-border text-shelf-text shrink-0" data-testid="private-badge">{{ _('Private') }}</span>
             {% endif %}
             <a href="{{ base_path }}/item/{{ item.id }}" @click.prevent
                class="text-shelf-text text-sm font-medium truncate max-w-xs hover:underline"><span x-show="selectedIds.includes({{ item.id }})" x-cloak class="sr-only">{{ _('Selected') }} </span>{{ item.title }}</a>
             {% if item.wishlisted %}
-            <span class="px-1.5 py-0.5 rounded-sm text-[10px] font-medium dark bg-shelf-warning/90 text-black shrink-0">{{ _('Wishlist') }}</span>
+            <span class="px-1.5 py-0.5 rounded-sm text-[11px] font-medium dark bg-shelf-warning/90 text-black shrink-0">{{ _('Wishlist') }}</span>
             {% endif %}
             {% if item.lent_to and feature_on('lending') %}
             <span x-data="{ show: false }" @click.stop.prevent="show = !show" @mouseleave="show = false"
                   data-testid="loan-badge"
-                  class="px-1.5 py-0.5 rounded-sm text-[10px] font-medium {% if item.lent_overdue %}bg-shelf-error text-shelf-bg{% else %}bg-orange-700 text-white{% endif %} shrink-0 cursor-pointer"
+                  class="px-1.5 py-0.5 rounded-sm text-[11px] font-medium {% if item.lent_overdue %}bg-shelf-error text-shelf-bg{% else %}bg-orange-700 text-white{% endif %} shrink-0 cursor-pointer"
                   title="{{ _('Loaned to %(name)s', name=item.lent_to) }}">
                 <span x-show="!show">{% if item.lent_overdue %}{{ _('Overdue') }}{% else %}{{ _('Loaned') }}{% endif %}</span><span x-show="show" style="display:none">{{ _('To: %(name)s', name=item.lent_to) }}</span>
             </span>
             {% endif %}
             {% if item.created_at and item.created_at >= seven_days_ago %}
-            <span class="px-1.5 py-0.5 rounded-sm text-[10px] font-medium bg-shelf-accent/90 text-white shrink-0">{{ _('New') }}</span>
+            <span class="px-1.5 py-0.5 rounded-sm text-[11px] font-medium bg-shelf-accent/90 text-white shrink-0">{{ _('New') }}</span>
             {% endif %}
         </div>
     </td>
@@ -112,7 +113,7 @@
         <span class="flex flex-wrap gap-1">
             {%- for tag_name in row_tags %}
             <a href="{{ base_path }}/browse?tag={{ tag_name|urlencode }}" @click.stop
-               class="px-1.5 py-0.5 bg-shelf-accent/10 text-shelf-accent2 rounded-full text-[10px] hover:bg-shelf-accent/20 transition-colors">{{ tag_name }}</a>
+               class="px-1.5 py-0.5 bg-shelf-accent/10 text-shelf-accent2 rounded-full text-[11px] hover:bg-shelf-accent/20 transition-colors">{{ tag_name }}</a>
             {%- endfor %}
         </span>
         {%- else %}—{% endif %}

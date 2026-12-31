@@ -1,4 +1,5 @@
 {% extends "base.html" %}
+{% from "fragments/icon.html" import icon %}
 {% block title %}{{ _('Labels') }} — Shelf{% endblock %}
 {% block head %}
 <script src="{{ base_path }}/static/js/labels.js" defer></script>
@@ -22,8 +23,8 @@
                hx-get="{{ base_path }}/api/labels/count" hx-include="closest form" hx-trigger="load, change from:closest form, labels-assigned from:body"
                hx-target="this" hx-swap="innerHTML"></p>
             <button type="submit" data-testid="labels-assign"
-                    class="px-4 py-2 bg-shelf-accent text-white rounded-lg text-sm hover:bg-shelf-accent2 transition-colors">
-                {{ _('Assign codes') }}
+                    class="inline-flex items-center gap-1.5 px-4 py-2 bg-shelf-accent text-white rounded-lg text-sm hover:bg-shelf-accent2 transition-colors">
+                {{ icon("tag", "size-4") }}{{ _('Assign codes') }}
             </button>
         </form>
         <div id="labels-result" class="mt-4" data-testid="labels-result"></div>
@@ -53,8 +54,8 @@
             </div>
             <p class="text-xs text-shelf-muted">{{ _('Start at a later position to use up a part-used sheet. Print at 100%% scale with no fit-to-page.') }}</p>
             <button type="submit" data-testid="labels-print"
-                    class="px-4 py-2 bg-shelf-hover text-shelf-text rounded-lg text-sm hover:bg-shelf-border transition-colors">
-                {{ _('Print sheet') }}
+                    class="inline-flex items-center gap-1.5 px-4 py-2 bg-shelf-hover text-shelf-text rounded-lg text-sm hover:bg-shelf-border transition-colors">
+                {{ icon("printer", "size-4") }}{{ _('Print sheet') }}
             </button>
         </form>
     </div>

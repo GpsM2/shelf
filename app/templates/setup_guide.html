@@ -1,4 +1,5 @@
 {% extends "base.html" %}
+{% from "fragments/icon.html" import icon %}
 {% block title %}{{ _('Help me choose') }} — Shelf{% endblock %}
 {% block content %}
 {# The feature guide. The questions are a GET form with no script: the answers
@@ -7,7 +8,7 @@
    the ones the server chose. #}
 <div class="max-w-3xl mx-auto space-y-6">
     <div>
-        <a href="{{ base_path }}/settings?tab=features" class="text-sm text-shelf-accent2 hover:underline">&larr; {{ _('Back to Settings') }}</a>
+        <a href="{{ base_path }}/settings?tab=features" class="inline-flex items-center gap-1.5 text-sm text-shelf-accent2 hover:underline">{{ icon("arrow-left", "size-4") }}{{ _('Back to Settings') }}</a>
         <h1 class="text-2xl font-bold mt-2">{{ _('Help me choose') }}</h1>
         <p class="text-sm text-shelf-muted mt-1">{{ _('Answer three questions to see which features suit you. Looking changes nothing.') }}</p>
     </div>

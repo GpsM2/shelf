@@ -2,9 +2,10 @@
    what somebody types there while the answer is out; `data-tag-add` (app.js) sends the
    tags one after the other. Somebody who is signed out or may no longer edit stays on
    the page (`data-keep-signed-out`, app.js), so a typed tag is not lost. #}
+{% from "fragments/icon.html" import icon -%}
 <div id="item-tags" class="mb-6" role="group" aria-label="{{ _('Tags') }}" data-focus-spot>
     {% if item_tags or (user and user.role in ('admin', 'editor')) %}
-    <h2 data-tags-label class="text-xs font-semibold uppercase tracking-wider text-shelf-muted mb-2">{{ _('Tags') }}</h2>
+    <h2 data-tags-label class="text-sm font-medium text-shelf-muted mb-2">{{ _('Tags') }}</h2>
     <div class="flex flex-wrap items-center gap-2">
         <span id="item-tag-list" class="contents">
         {% for tag in item_tags %}
@@ -13,7 +14,7 @@
             {% if user and user.role in ('admin', 'editor') %}
             <button type="button" id="item-tag-remove-{{ tag.id }}" hx-delete="{{ base_path }}/api/items/{{ item_id }}/tags/{{ tag.id }}"
                     hx-target="#item-tag-list" hx-select="#item-tag-list" hx-swap="outerHTML" data-keep-signed-out="nothing-typed"
-                    class="inline-flex items-center justify-center w-6 h-6 -my-1 -mr-2 hover:text-shelf-error" title="{{ _('Remove tag') }}: {{ tag.name }}" aria-label="{{ _('Remove tag') }}: {{ tag.name }}">&times;</button>
+                    class="inline-flex items-center justify-center w-6 h-6 -my-1 -mr-2 hover:text-shelf-error" title="{{ _('Remove tag') }}: {{ tag.name }}" aria-label="{{ _('Remove tag') }}: {{ tag.name }}">{{ icon("x", "size-3") }}</button>
             {% endif %}
         </span>
         {% endfor %}
@@ -24,7 +25,7 @@
               class="inline-flex items-center gap-1">
             <input type="text" id="item-tag-name" name="name" list="tag-suggestions" placeholder="{{ _('+ tag') }}" aria-label="{{ _('Add tag') }}"
                    maxlength="40" autocomplete="off" data-narrow-ok
-                   class="w-24 bg-shelf-bg border border-shelf-border rounded-full px-2.5 py-1 text-xs text-shelf-text focus:ring-1 focus:ring-shelf-accent focus:border-transparent outline-hidden">
+                   class="w-24 bg-shelf-bg border border-shelf-border rounded-full px-2.5 py-1.5 text-xs text-shelf-text focus:ring-1 focus:ring-shelf-accent focus:border-transparent outline-hidden">
             <datalist id="tag-suggestions">
                 {% for tag in all_tags %}
                 <option value="{{ tag.name }}"></option>

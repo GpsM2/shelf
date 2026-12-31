@@ -1084,3 +1084,15 @@ def test_server_admin_viewer_sees_settings_and_logs_but_no_library_admin_tabs():
     keys = _keys(SERVER_ADMIN_VIEWER)
     assert "settings" in keys and "logs" in keys
     assert "trash" not in keys and "duplicates" not in keys
+
+
+def test_every_tab_draws_its_own_icon(admin_client):
+    """A name missing from fragments/icon.html would render an empty path."""
+    icons = [t["icon"] for t in NAV_TABS]
+    assert len(set(icons)) == len(icons)
+    html = admin_client.get("/").text
+    assert ' d="M' in html
+    assert ' d=""' not in html
+    for tab in visible_tabs(ADMIN):
+        link = html.split(f'data-nav-menu-tab="{tab['key']}"')[1].split("</a>")[0]
+        assert ' d="M' in link, tab["key"]

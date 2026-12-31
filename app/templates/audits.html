@@ -10,7 +10,7 @@
     </div>
 
     {% if not sessions %}
-    <p class="text-sm text-shelf-muted" data-testid="audits-empty">{{ _('No audits yet &mdash; start one from Scan &rarr; Inventory.') }}</p>
+    <p class="bg-shelf-card border border-shelf-border rounded-xl p-6 text-sm text-shelf-muted" data-testid="audits-empty">{{ _('No audits yet &mdash; start one from Scan &rarr; Inventory.') }}</p>
     {% else %}
     <div class="bg-shelf-card rounded-xl border border-shelf-border divide-y divide-shelf-border" data-testid="audits-list">
         {% for s in sessions %}

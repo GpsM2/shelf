@@ -88,7 +88,7 @@
                     <button type="button"
                             @click="testAbs"
                             :disabled="absTesting || !absTestReady"
-                            class="px-3 py-2 bg-shelf-hover text-shelf-text rounded-lg text-sm hover:bg-shelf-border transition-colors disabled:opacity-50 whitespace-nowrap shrink-0">
+                            class="px-4 py-2 bg-shelf-hover text-shelf-text rounded-lg text-sm hover:bg-shelf-border transition-colors disabled:opacity-50 whitespace-nowrap shrink-0">
                         <span x-show="!absTesting">{{ _('Test') }}</span>
                         <span x-show="absTesting">{{ _('Testing...') }}</span>
                     </button>
@@ -137,7 +137,7 @@
                     <span x-text="syncPct"></span>
                 </div>
                 <div class="w-full bg-shelf-bg rounded-full h-2">
-                    <div class="bg-shelf-accent rounded-full h-2 transition-all duration-200" :style="'width:' + (syncTotal ? (syncCurrent/syncTotal*100) : 0) + '%'"></div>
+                    <div class="bg-shelf-accent rounded-full h-2 transition-[width] duration-200" :style="'width:' + (syncTotal ? (syncCurrent/syncTotal*100) : 0) + '%'"></div>
                 </div>
                 <p x-show="syncLastTitle" class="text-xs text-shelf-muted mt-1 truncate" x-text="syncLastTitle"></p>
             </div>
@@ -189,7 +189,7 @@
                     <option value="daily" {% if settings.get('abs_sync_interval') == 'daily' %}selected{% endif %}>{{ _('Daily') }}</option>
                     <option value="weekly" {% if settings.get('abs_sync_interval') == 'weekly' %}selected{% endif %}>{{ _('Weekly') }}</option>
                 </select>
-                <button type="submit" class="px-3 py-1 bg-shelf-hover text-shelf-text rounded-lg text-xs hover:bg-shelf-border transition-colors">{{ _('Save') }}</button>
+                <button type="submit" class="px-3 py-2 bg-shelf-hover text-shelf-text rounded-lg text-xs hover:bg-shelf-border transition-colors">{{ _('Save') }}</button>
             </form>
 
             <!-- Library selection -->
@@ -200,7 +200,7 @@
                         <p class="text-xs text-shelf-muted">{{ _("Uncheck libraries you don't want in Shelf (e.g. a dump of files you're not cataloging).") }}</p>
                     </div>
                     <button @click="loadLibs()" x-show="!libs" :disabled="libsLoading"
-                            class="px-3 py-1.5 bg-shelf-hover text-shelf-text rounded-lg text-xs hover:bg-shelf-border transition-colors disabled:opacity-50 shrink-0">
+                            class="px-3 py-2 bg-shelf-hover text-shelf-text rounded-lg text-xs hover:bg-shelf-border transition-colors disabled:opacity-50 shrink-0">
                         <span x-show="!libsLoading">{{ _('Manage Libraries') }}</span>
                         <span x-show="libsLoading">{{ _('Loading…') }}</span>
                     </button>
@@ -218,7 +218,7 @@
                                 </label>
                                 <select x-show="showTarget(lib)" @change="setHousehold(lib.id, $event.target.value)"
                                         data-testid="abs-lib-target" :data-lib-id="lib.id" aria-label="{{ _('Sync into') }}"
-                                        class="max-w-full px-2 py-1 bg-shelf-bg border border-shelf-border rounded-lg text-xs text-shelf-text">
+                                        class="max-w-full px-2 py-1.5 bg-shelf-bg border border-shelf-border rounded-lg text-xs text-shelf-text">
                                     <option value="" disabled :selected="lib.household_id === null">—</option>
                                     <template x-for="h in households" :key="h.id">
                                         <option :value="h.id" :selected="h.id === lib.household_id" x-text="h.name"></option>
@@ -228,14 +228,14 @@
                         </template>
                         <div class="flex items-center gap-2 pt-2">
                             <button @click="saveLibs()" :disabled="libsSaving"
-                                    class="px-3 py-1.5 bg-shelf-accent text-white rounded-lg text-xs hover:bg-shelf-accent2 transition-colors disabled:opacity-50">
+                                    class="px-3 py-2 bg-shelf-accent text-white rounded-lg text-xs hover:bg-shelf-accent2 transition-colors disabled:opacity-50">
                                 <span x-show="!libsSaving">{{ _('Save Selection') }}</span>
                                 <span x-show="libsSaving">{{ _('Saving…') }}</span>
                             </button>
                             {% if feature_on('abs_sync') %}
                             <button @click="cleanup()" :disabled="cleaning || !canClean()"
                                     data-testid="abs-cleanup"
-                                    class="px-3 py-1.5 bg-shelf-error/20 text-shelf-error rounded-lg text-xs hover:bg-shelf-error/30 transition-colors disabled:opacity-50">
+                                    class="px-3 py-2 bg-shelf-error/20 text-shelf-error rounded-lg text-xs hover:bg-shelf-error/30 transition-colors disabled:opacity-50">
                                 <span x-show="!cleaning">{{ _('Move Excluded or Remapped Items to Trash') }}</span>
                                 <span x-show="cleaning">{{ _('Moving…') }}</span>
                             </button>
@@ -297,7 +297,7 @@
                     <button type="button"
                             @click="testHc"
                             :disabled="hcTesting || (!hcToken && !hcSaved)"
-                            class="px-3 py-2 bg-shelf-hover text-shelf-text rounded-lg text-sm hover:bg-shelf-border transition-colors disabled:opacity-50 whitespace-nowrap shrink-0">
+                            class="px-4 py-2 bg-shelf-hover text-shelf-text rounded-lg text-sm hover:bg-shelf-border transition-colors disabled:opacity-50 whitespace-nowrap shrink-0">
                         <span x-show="!hcTesting">{{ _('Test') }}</span>
                         <span x-show="hcTesting">{{ _('Testing...') }}</span>
                     </button>
@@ -344,7 +344,7 @@
                     <option value="daily" {% if settings.get('hc_sync_interval') == 'daily' %}selected{% endif %}>{{ _('Daily') }}</option>
                     <option value="weekly" {% if settings.get('hc_sync_interval') == 'weekly' %}selected{% endif %}>{{ _('Weekly') }}</option>
                 </select>
-                <button type="submit" class="px-3 py-1 bg-shelf-hover text-shelf-text rounded-lg text-xs hover:bg-shelf-border transition-colors">{{ _('Save') }}</button>
+                <button type="submit" class="px-3 py-2 bg-shelf-hover text-shelf-text rounded-lg text-xs hover:bg-shelf-border transition-colors">{{ _('Save') }}</button>
             </form>
         </div>
 
@@ -401,7 +401,7 @@
                     <button type="button"
                             @click="testKey"
                             :disabled="testing || (!apiKey && !apiKeySaved)"
-                            class="px-3 py-2 bg-shelf-hover text-shelf-text rounded-lg text-sm hover:bg-shelf-border transition-colors disabled:opacity-50 whitespace-nowrap shrink-0">
+                            class="px-4 py-2 bg-shelf-hover text-shelf-text rounded-lg text-sm hover:bg-shelf-border transition-colors disabled:opacity-50 whitespace-nowrap shrink-0">
                         <span x-show="!testing">{{ _('Test Key') }}</span>
                         <span x-show="testing">{{ _('Testing...') }}</span>
                     </button>
@@ -456,7 +456,7 @@
                     <span x-text="valPct"></span>
                 </div>
                 <div class="w-full bg-shelf-bg rounded-full h-2">
-                    <div class="bg-shelf-accent rounded-full h-2 transition-all duration-200" :style="'width:' + (valTotal ? (valCurrent/valTotal*100) : 0) + '%'"></div>
+                    <div class="bg-shelf-accent rounded-full h-2 transition-[width] duration-200" :style="'width:' + (valTotal ? (valCurrent/valTotal*100) : 0) + '%'"></div>
                 </div>
                 <p x-show="valLastTitle" class="text-xs text-shelf-muted mt-1 truncate" x-text="valLastTitle"></p>
             </div>
@@ -545,7 +545,7 @@
                     <button type="button"
                             @click="testGoogleBooks"
                             :disabled="googleBooksTesting || (!googleBooksKey && !googleBooksSaved)"
-                            class="px-3 py-2 bg-shelf-hover text-shelf-text rounded-lg text-sm hover:bg-shelf-border transition-colors disabled:opacity-50 whitespace-nowrap shrink-0">
+                            class="px-4 py-2 bg-shelf-hover text-shelf-text rounded-lg text-sm hover:bg-shelf-border transition-colors disabled:opacity-50 whitespace-nowrap shrink-0">
                         <span x-show="!googleBooksTesting">{{ _('Test Key') }}</span>
                         <span x-show="googleBooksTesting">{{ _('Testing...') }}</span>
                     </button>
@@ -617,7 +617,7 @@
                     <button type="button"
                             @click="testTmdb"
                             :disabled="tmdbTesting || (!tmdbKey && !tmdbSaved)"
-                            class="px-3 py-2 bg-shelf-hover text-shelf-text rounded-lg text-sm hover:bg-shelf-border transition-colors disabled:opacity-50 whitespace-nowrap shrink-0">
+                            class="px-4 py-2 bg-shelf-hover text-shelf-text rounded-lg text-sm hover:bg-shelf-border transition-colors disabled:opacity-50 whitespace-nowrap shrink-0">
                         <span x-show="!tmdbTesting">{{ _('Test Key') }}</span>
                         <span x-show="tmdbTesting">{{ _('Testing...') }}</span>
                     </button>
@@ -806,7 +806,7 @@
                     <button type="button"
                             @click="testIgdb"
                             :disabled="igdbTesting || ((!igdbId || !igdbSecret) && !igdbSaved)"
-                            class="px-3 py-2 bg-shelf-hover text-shelf-text rounded-lg text-sm hover:bg-shelf-border transition-colors disabled:opacity-50 whitespace-nowrap shrink-0">
+                            class="px-4 py-2 bg-shelf-hover text-shelf-text rounded-lg text-sm hover:bg-shelf-border transition-colors disabled:opacity-50 whitespace-nowrap shrink-0">
                         <span x-show="!igdbTesting">{{ _('Test') }}</span>
                         <span x-show="igdbTesting">{{ _('Testing...') }}</span>
                     </button>

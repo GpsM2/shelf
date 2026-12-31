@@ -16,7 +16,7 @@
     {% else %}
     <input type="text" id="cover-query-{{ item_id }}" name="query" value="{{ query or '' }}"
            placeholder="{{ _('Search covers…') }}"
-           class="w-full bg-shelf-bg border border-shelf-border rounded-lg px-2 py-1.5 text-sm text-shelf-text focus:ring-2 focus:ring-shelf-accent focus:border-transparent outline-hidden mb-2"
+           class="w-full bg-shelf-bg border border-shelf-border rounded-lg px-2 py-2 text-sm text-shelf-text focus:ring-2 focus:ring-shelf-accent focus:border-transparent outline-hidden mb-2"
            hx-get="{{ base_path }}{{ action_prefix }}/cover-search"
            hx-target="{{ search_target }}" hx-swap="{{ search_swap }}"
            hx-trigger="keyup changed delay:400ms"
@@ -43,7 +43,7 @@
              class="relative rounded-lg overflow-hidden border border-shelf-accent bg-shelf-card">
             <img src="{{ base_path }}/{{ cover_path }}" alt="{{ _('Current cover') }}" class="w-full aspect-2/3 object-cover"
                  data-cover-shape="{{ cover_shape(media_type) }}">
-            <div class="absolute bottom-0 inset-x-0 bg-black/70 text-[10px] text-gray-300 px-1 py-0.5 text-center">{% if cover_edition_language == "en" %}{{ _('Current: English cover from another edition') }}{% else %}{{ _('Current') }}{% endif %}</div>
+            <div class="absolute bottom-0 inset-x-0 bg-black/70 text-[11px] text-gray-300 px-1 py-0.5 text-center">{% if cover_edition_language == "en" %}{{ _('Current: English cover from another edition') }}{% else %}{{ _('Current') }}{% endif %}</div>
         </div>
         {% endif %}
         {% for c in candidates %}
@@ -64,9 +64,9 @@
             <img src="{{ c.thumbnail }}" alt="{{ _('Cover candidate') }}" class="w-full aspect-2/3 object-cover" loading="lazy"
                  data-cover-shape="{{ cover_shape(media_type) }}">
             {% if failed_url and failed_url == c.url %}
-            <div class="absolute top-0 inset-x-0 bg-shelf-error text-[10px] text-shelf-bg px-1 py-0.5 text-center">{{ _('Failed') }}</div>
+            <div class="absolute top-0 inset-x-0 bg-shelf-error text-[11px] text-shelf-bg px-1 py-0.5 text-center">{{ _('Failed') }}</div>
             {% endif %}
-            <div class="absolute bottom-0 inset-x-0 bg-black/70 text-[10px] text-gray-300 px-1 py-0.5 text-center leading-tight wrap-break-word">{{ c.source }}{% if c.label %}<br>{{ c.label }}{% endif %}</div>
+            <div class="absolute bottom-0 inset-x-0 bg-black/70 text-[11px] text-gray-300 px-1 py-0.5 text-center leading-tight wrap-break-word">{{ c.source }}{% if c.label %}<br>{{ c.label }}{% endif %}</div>
         </button>
         {% endif %}
         {% endfor %}
@@ -116,9 +116,9 @@
                 {% endif %}
                 <input type="url" name="url" required inputmode="url" autocomplete="url"
                        placeholder="https://example.com/cover.jpg"
-                       class="min-w-48 flex-1 bg-shelf-bg border border-shelf-border rounded-lg px-2 py-1.5 text-sm text-shelf-text focus:ring-2 focus:ring-shelf-accent focus:border-transparent outline-hidden">
+                       class="min-w-0 basis-48 flex-1 bg-shelf-bg border border-shelf-border rounded-lg px-2 py-2 text-sm text-shelf-text focus:ring-2 focus:ring-shelf-accent focus:border-transparent outline-hidden">
                 <button type="submit"
-                        class="px-3 py-1.5 bg-shelf-hover text-shelf-text rounded-lg text-sm hover:bg-shelf-border transition-colors whitespace-nowrap">
+                        class="px-4 py-2 bg-shelf-hover text-shelf-text rounded-lg text-sm hover:bg-shelf-border transition-colors whitespace-nowrap">
                     {{ _('Use image') }}
                 </button>
             </form>
@@ -146,7 +146,7 @@
                 <input type="file" name="cover" aria-label="{{ _('Upload from this device') }}" accept="image/jpeg,image/png,image/gif,image/webp"
                        class="block w-full min-w-0 text-sm text-shelf-muted file:mr-3 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:text-sm file:bg-shelf-hover file:text-shelf-text">
                 <button type="submit"
-                        class="px-3 py-1.5 bg-shelf-hover text-shelf-text rounded-lg text-sm hover:bg-shelf-border transition-colors whitespace-nowrap">
+                        class="px-4 py-2 bg-shelf-hover text-shelf-text rounded-lg text-sm hover:bg-shelf-border transition-colors whitespace-nowrap">
                     {{ _('Upload') }}
                 </button>
             </form>
@@ -154,7 +154,7 @@
         {% if cover_path %}
         <button hx-post="{{ base_path }}/api/items/{{ item_id }}/cover-remove" hx-swap="none" hx-confirm="{{ _('Remove this cover?') }}"
                 data-testid="cover-remove"
-                class="px-3 py-1.5 bg-shelf-hover text-shelf-error rounded-lg text-sm hover:bg-shelf-border transition-colors">
+                class="px-4 py-2 bg-shelf-hover text-shelf-error rounded-lg text-sm hover:bg-shelf-border transition-colors">
             {{ _('Remove cover') }}
         </button>
         {% endif %}

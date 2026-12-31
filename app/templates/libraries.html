@@ -1,4 +1,5 @@
 {% extends "base.html" %}
+{% from "fragments/icon.html" import icon %}
 {% block title %}{{ _('Libraries') }} — Shelf{% endblock %}
 {% block content %}
 <div class="max-w-3xl mx-auto">
@@ -27,12 +28,12 @@
                 {% if not is_active %}
                 <form method="POST" action="{{ base_path }}/api/libraries/{{ lib.id }}/switch" data-any-owner>
                     <button type="submit" data-testid="library-switch"
-                            class="px-3 py-1.5 bg-shelf-accent text-white rounded-lg text-sm hover:bg-shelf-accent2 transition-colors">{{ _('Switch') }}</button>
+                            class="inline-flex items-center gap-1.5 px-4 py-2 bg-shelf-accent text-white rounded-lg text-sm hover:bg-shelf-accent2 transition-colors">{{ icon("move", "size-4") }}{{ _('Switch') }}</button>
                 </form>
                 {% endif %}
                 <form method="POST" action="{{ base_path }}/api/libraries/{{ lib.id }}/leave">
                     <button type="submit" data-testid="library-leave"
-                            class="px-3 py-1.5 border border-shelf-border rounded-lg text-sm text-shelf-muted hover:text-shelf-strong hover:bg-shelf-hover transition-colors">{{ _('Leave') }}</button>
+                            class="inline-flex items-center gap-1.5 px-4 py-2 border border-shelf-border rounded-lg text-sm text-shelf-muted hover:text-shelf-strong hover:bg-shelf-hover transition-colors">{{ icon("sign-out", "size-4") }}{{ _('Leave') }}</button>
                 </form>
             </div>
         </li>

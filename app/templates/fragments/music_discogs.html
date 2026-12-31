@@ -22,9 +22,9 @@
                 <button type="button"
                         hx-get="{{ base_path }}/api/music/items/{{ item.id }}/discogs?details=1"
                         hx-target="#discogs-panel" hx-swap="outerHTML"
-                        class="px-3 py-1.5 border border-shelf-border rounded-lg text-xs text-shelf-muted hover:text-shelf-text">{{ _('Load fresh details') }}</button>
+                        class="px-3 py-2 border border-shelf-border rounded-lg text-xs text-shelf-muted hover:text-shelf-text">{{ _('Load fresh details') }}</button>
                 <form method="post" action="{{ base_path }}/api/music/items/{{ item.id }}/discogs/clear">
-                    <button type="submit" class="px-3 py-1.5 border border-shelf-border rounded-lg text-xs text-shelf-muted hover:text-shelf-error">{{ _('Clear selection') }}</button>
+                    <button type="submit" class="px-3 py-2 border border-shelf-border rounded-lg text-xs text-shelf-muted hover:text-shelf-error">{{ _('Clear selection') }}</button>
                 </form>
             </div>
             {% endif %}
@@ -115,7 +115,7 @@
             {% if can_edit and candidate.discogs_release_id %}
             <form method="post" action="{{ base_path }}/api/music/items/{{ item.id }}/discogs/select" data-busy-submit class="shrink-0">
                 <input type="hidden" name="release_id" value="{{ candidate.discogs_release_id }}">
-                <button type="submit" class="px-3 py-1.5 bg-shelf-accent text-white rounded-lg text-xs">{{ _('Use this pressing') }}</button>
+                <button type="submit" class="px-3 py-2 bg-shelf-accent text-white rounded-lg text-xs">{{ _('Use this pressing') }}</button>
             </form>
             {% endif %}
         </div>

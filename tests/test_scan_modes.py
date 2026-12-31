@@ -494,7 +494,7 @@ class TestInventoryMode:
         assert "bg-shelf-warning" not in html
         # The glyph and the title link are separate enumerations from the
         # badge; a status missing from either renders a blank card corner.
-        assert "&check;" in html
+        assert 'd="M5 13l4 4L19 7"' in html  # the check icon
         assert f'href="/item/{item_id}"' in html
 
     def test_an_item_with_no_copies_is_placed_by_the_scan(self, admin_client, db):

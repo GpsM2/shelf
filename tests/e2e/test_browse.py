@@ -10,8 +10,7 @@ from tests.e2e.conftest import (
     _run_setup_wizard,
     assert_page_clean,
     attach_page_guard,
-    insert_item,
-)
+    insert_item, keep_filters_open)
 
 pytestmark = pytest.mark.e2e
 
@@ -704,6 +703,7 @@ def test_browse_language_filter_narrows_and_composes(live_server, authed_page):
                 media_type="dvd", isbn="9780007770021", language="de")
     insert_item(live_server["data_dir"], title="Sprachprobe English",
                 media_type="book", isbn="9780000777003", language="en")
+    keep_filters_open(authed_page)
     authed_page.goto(f"{live_server['url']}/browse")
     authed_page.wait_for_load_state("networkidle")
 
@@ -732,6 +732,7 @@ def test_browse_language_filter_separates_the_chinese_scripts(live_server, authe
     insert_item(live_server["data_dir"], title="Hans Probe Titel",
                 media_type="book", isbn="9780007770045", language="zh-Hans")
     authed_page.set_viewport_size({"width": 1280, "height": 900})
+    keep_filters_open(authed_page)
     authed_page.goto(f"{live_server['url']}/browse")
     authed_page.wait_for_load_state("networkidle")
 
@@ -847,6 +848,35 @@ def test_the_select_tip_takes_no_clicks(authed_page, live_server):
         [box["x"] + box["width"] / 2, box["y"] + box["height"] / 2],
     )
     assert not hit.strip().startswith("Tap items to select them")
+
+
+@pytest.mark.parametrize("width", [390, 1280])
+def test_browse_filter_panel_is_folded_and_remembers_being_opened(live_server, authed_page, width):
+    """Search stays on the page, with Type and Sort beside it from sm up; the
+    rest is one press away. A folded panel still says how many filters are on."""
+    page = authed_page
+    page.set_viewport_size({"width": width, "height": 800})
+    page.goto(f"{live_server['url']}/browse?owned=1")
+    button = page.locator("button[aria-controls='filter-panel']")
+    owned = page.locator("#owned-filter")
+    expect(button).to_have_attribute("aria-expanded", "false")
+    expect(button).to_contain_text("1")
+    expect(owned).to_be_hidden()
+    expect(page.locator("[data-testid='search-input']")).to_be_visible()
+    beside = page.locator("#type-filter, select[name='sort']")
+    for control in beside.all():
+        expect(control).to_be_visible(visible=width >= 640)
+    button.click()
+    expect(owned).to_be_visible()
+    for control in beside.all():
+        expect(control).to_be_visible()
+    page.reload()
+    expect(button).to_have_attribute("aria-expanded", "true")
+    expect(owned).to_be_visible()
+    button.click()
+    page.reload()
+    expect(button).to_have_attribute("aria-expanded", "false")
+    expect(owned).to_be_hidden()
 
 
 def test_browse_sort_by_series(isolated_sort_session):

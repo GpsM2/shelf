@@ -43,9 +43,9 @@ class TestEditor:
         html = editor_client.get("/series").text
         dune, expanse = _card(html, "Dune"), _card(html, "Expanse")
         assert 'data-watched="1"' in dune and 'data-watch-state="ok"' in dune
-        assert 'data-testid="watch-series"' in dune and ">Watching</button>" in dune
+        assert 'data-testid="watch-series"' in dune and ">Watching</span></button>" in dune
         assert 'data-watched=""' in expanse
-        assert ">Watch for new volumes</button>" in expanse
+        assert ">Watch for new volumes</span></button>" in expanse
         assert 'data-testid="watching-pill"' not in html
 
     def test_not_found_watch_says_so(self, editor_client, db):

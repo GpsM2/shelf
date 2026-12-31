@@ -1,9 +1,10 @@
+{% from "fragments/icon.html" import icon -%}
 {% if fill_decided %}<div class="scan-result bg-shelf-card rounded-lg border border-shelf-border p-4" data-scan-status="duplicate" data-fill-decided><p class="font-mono text-sm">{{ isbn }}</p><p class="font-medium" data-scan-title>{{ _('Already decided') }}</p><p class="text-xs text-shelf-muted" data-scan-detail>{{ _('Someone has filed or removed this one, so nothing was filed.') }}</p></div>{% elif item_unavailable %}<div class="scan-result bg-shelf-card rounded-lg border border-shelf-border p-4" data-scan-status="moved" data-fill-unavailable><p class="font-medium" data-scan-title>{{ _('Item not available') }}</p><p class="text-xs text-shelf-muted" data-scan-detail>{{ _('Already recorded in this session') }}</p></div>{% else %}<div class="scan-result bg-shelf-card rounded-lg border border-shelf-border p-4 flex items-center gap-4"
      data-scan-status="moved"{% if fill_unplaced %} data-shelf-fill-unplaced{% endif %}>
     {% if cover_path %}
     <img src="{{ base_path }}/{{ cover_path }}" class="w-12 h-16 object-cover rounded-sm" alt="" data-scan-cover data-cover-shape="{{ cover_shape(media_type) }}">
     {% else %}
-    <div class="w-12 h-16 bg-shelf-hover rounded-sm flex items-center justify-center text-shelf-success text-lg">&check;</div>
+    <div class="w-12 h-16 bg-shelf-hover rounded-sm flex items-center justify-center text-shelf-success">{{ icon("check") }}</div>
     {% endif %}
     <div class="flex-1 min-w-0">
         <p class="font-medium truncate" data-scan-title><a href="{{ base_path }}/item/{{ item_id }}" class="hover:text-shelf-accent2">{{ title }}</a></p>

@@ -5,6 +5,9 @@ its home.
 
 ## What's on the page
 
+- **Buttons beside the title** (editors): a pencil for **Edit**, two sheets for
+  **Add another like this** and a bin for **Delete**. A music item
+  also has a note for **Music**. Point at one to see its name.
 - **Cover**, with **Find cover** (search by ISBN and title, or type your own query,
   and pick a candidate — your current cover is shown first, marked
   *Current*, for comparison), **Upload** your own image, paste a link

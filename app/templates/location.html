@@ -1,6 +1,7 @@
 {% extends "base.html" %}
+{% from "fragments/icon.html" import icon %}
 {% set place = location.label or location.name %}
-{% set action = "px-4 py-2 bg-shelf-card border border-shelf-border text-shelf-text rounded-lg text-sm hover:bg-shelf-hover transition-colors" %}
+{% set action = "inline-flex items-center gap-1.5 px-4 py-2 bg-shelf-card border border-shelf-border text-shelf-text rounded-lg text-sm hover:bg-shelf-hover transition-colors" %}
 {% macro numbers(n) -%}
 {# Translators: the two parts are whole counts, as in "12 items, 14 copies". #}
 {{ _('%(items)s, %(copies)s', items=ngettext('%(num)s item', '%(num)s items', n['items']), copies=ngettext('%(num)s copy', '%(num)s copies', n['copies'])) }}
@@ -26,16 +27,16 @@
     </dl>
 
     <div class="flex flex-wrap gap-2" data-testid="location-actions">
-        <a href="{{ base_path }}/browse?location_filter={{ location.id }}" data-testid="location-browse" class="{{ action }}">{{ _('Browse') }}</a>
-        <a href="{{ base_path }}/locations/{{ location.id }}/arrange" data-testid="location-arrange" class="{{ action }}">{{ _('Arrange') }}</a>
+        <a href="{{ base_path }}/browse?location_filter={{ location.id }}" data-testid="location-browse" class="{{ action }}">{{ icon("books", "size-4") }}{{ _('Browse') }}</a>
+        <a href="{{ base_path }}/locations/{{ location.id }}/arrange" data-testid="location-arrange" class="{{ action }}">{{ icon("move", "size-4") }}{{ _('Arrange') }}</a>
         {% if user.role in ('admin', 'editor') %}
-        {% if feature_on('shelf_fill') %}<a href="{{ base_path }}/shelf-fill?location={{ location.id }}" data-testid="location-shelf-fill" class="{{ action }}">{{ _('Shelf Fill') }}</a>{% endif %}
-        <a href="{{ base_path }}/scan?mode=inventory&amp;location={{ location.id }}" data-testid="location-audit" class="{{ action }}">{{ _('Audit') }}</a>
-        <a href="{{ base_path }}/location/{{ location.id }}/labels" data-testid="location-print-label" class="{{ action }}">{{ _('Print label') }}</a>
-        {% if children %}<a href="{{ base_path }}/location/{{ location.id }}/labels?below=1" data-testid="location-print-labels-below" class="{{ action }}">{{ _('Print labels for everything below') }}</a>{% endif %}
+        {% if feature_on('shelf_fill') %}<a href="{{ base_path }}/shelf-fill?location={{ location.id }}" data-testid="location-shelf-fill" class="{{ action }}">{{ icon("shelf", "size-4") }}{{ _('Shelf Fill') }}</a>{% endif %}
+        <a href="{{ base_path }}/scan?mode=inventory&amp;location={{ location.id }}" data-testid="location-audit" class="{{ action }}">{{ icon("audit", "size-4") }}{{ _('Audit') }}</a>
+        <a href="{{ base_path }}/location/{{ location.id }}/labels" data-testid="location-print-label" class="{{ action }}">{{ icon("printer", "size-4") }}{{ _('Print label') }}</a>
+        {% if children %}<a href="{{ base_path }}/location/{{ location.id }}/labels?below=1" data-testid="location-print-labels-below" class="{{ action }}">{{ icon("printer", "size-4") }}{{ _('Print labels for everything below') }}</a>{% endif %}
         {% endif %}
         {% if user.role == 'admin' %}
-        <a href="{{ base_path }}/settings" data-testid="location-edit" class="{{ action }}">{{ _('Edit in Settings') }}</a>
+        <a href="{{ base_path }}/settings" data-testid="location-edit" class="{{ action }}">{{ icon("settings", "size-4") }}{{ _('Edit in Settings') }}</a>
         {% endif %}
     </div>
 

@@ -1,3 +1,4 @@
+{% from "fragments/icon.html" import icon -%}
 {% if status == 'legacy_ambiguous' %}
 <div class="scan-result bg-shelf-card rounded-lg border border-shelf-border p-4"
      data-scan-status="{{ status }}">
@@ -109,7 +110,7 @@
                title="{{ _('Five digits for this book, or a whole barcode (8 characters or more) for the next one') }}"
                class="flex-1 min-w-0 bg-shelf-bg border border-shelf-border rounded-lg px-3 py-2 text-shelf-text focus:border-shelf-accent focus:outline-hidden">
         <button type="submit"
-                class="shrink-0 px-4 py-2 bg-shelf-accent text-white rounded-lg text-sm font-medium hover:opacity-90 transition-opacity">
+                class="shrink-0 px-4 py-2 bg-shelf-accent text-white rounded-lg text-sm hover:opacity-90 transition-opacity">
             {{ _('Look it up') }}
         </button>
     </form>
@@ -129,7 +130,7 @@
         {{ _("Can't read them? Scan the printed ISBN instead, or") }}
         <button type="button" data-manual-add
                 data-manual-add-title=""
-                class="mt-2 px-3 py-1.5 bg-shelf-card border border-shelf-border text-shelf-text rounded-lg text-xs font-medium hover:border-shelf-accent transition-colors">
+                class="mt-2 px-3 py-2 bg-shelf-card border border-shelf-border text-shelf-text rounded-lg text-xs hover:border-shelf-accent transition-colors">
             {{ _('Add it by hand') }}
         </button>
     </p>
@@ -224,7 +225,7 @@
                 {%- else %}
                 hx-vals='{{ {"isbn": isbn, "media_type": media_type or "book", "unresolved": "1"}|tojson }}'
                 {%- endif %}
-                class="px-3 py-1.5 bg-shelf-accent/20 text-shelf-accent2 rounded-lg text-xs hover:bg-shelf-accent/30 transition-colors">
+                class="px-3 py-2 bg-shelf-accent/20 text-shelf-accent2 rounded-lg text-xs hover:bg-shelf-accent/30 transition-colors">
             {{ _('Save anyway') }}
         </button>
         <span class="text-xs text-shelf-muted">{{ _('as “Unresolved”, to complete later') }}</span>
@@ -247,12 +248,12 @@
     <img src="{{ base_path }}/{{ cover_path }}" class="w-12 h-16 object-cover rounded-sm" alt="" data-scan-cover data-cover-shape="{{ cover_shape(media_type) }}">
     {% else %}
     <div class="w-12 h-16 bg-shelf-hover rounded-sm flex items-center justify-center text-shelf-muted text-xs">
-        {% if status == 'added' or status == 'wishlisted' or status == 'promoted' or status == 'restored' or status == 'copy_added' %}+
-        {% elif status == 'duplicate' %}=
-        {% elif status == 'in_trash' %}&#8634;
-        {% elif status == 'copy_left' %}&#8856;
-        {% elif status in ('checked_out', 'returned', 'moved', 'confirmed', 'relocated', 'found', 'marked_read', 'elsewhere') %}&check;
-        {% else %}!{% endif %}
+        {% if status == 'added' or status == 'wishlisted' or status == 'promoted' or status == 'restored' or status == 'copy_added' %}{{ icon("plus") }}
+        {% elif status == 'duplicate' %}{{ icon("duplicate") }}
+        {% elif status == 'in_trash' %}{{ icon("trash") }}
+        {% elif status == 'copy_left' %}{{ icon("ban") }}
+        {% elif status in ('checked_out', 'returned', 'moved', 'confirmed', 'relocated', 'found', 'marked_read', 'elsewhere') %}{{ icon("check") }}
+        {% else %}{{ icon("exclamation") }}{% endif %}
     </div>
     {% endif %}
 
@@ -279,7 +280,7 @@
            copies are restored one by one. #}
         <p class="text-xs text-shelf-muted" data-scan-detail>{{ _('Copy %(n)s is in Trash &mdash; restore it from the Trash page', n=copy_number) }}</p>
         <a href="{{ base_path }}/trash" data-testid="scan-copy-in-trash"
-           class="inline-block mt-2 px-3 py-1.5 bg-shelf-accent/20 text-shelf-accent2 rounded-lg text-xs hover:bg-shelf-accent/30 transition-colors">{{ _('Open Trash') }}</a>
+           class="inline-block mt-2 px-3 py-2 bg-shelf-accent/20 text-shelf-accent2 rounded-lg text-xs hover:bg-shelf-accent/30 transition-colors">{{ _('Open Trash') }}</a>
         {% elif status == 'in_trash' %}
         <p class="text-xs text-shelf-muted" data-scan-detail>{{ _('In Trash since %(date)s', date=(deleted_at or '')[:10]) if mode in ('add', 'wishlist') else _('In Trash since %(date)s &mdash; restore it to lend, move or rate it', date=(deleted_at or '')[:10]) }}</p>
         {% if mode == 'add' and not owned %}
@@ -294,7 +295,7 @@
             <input type="hidden" name="mode" value="{{ mode }}">
             <input type="hidden" name="render" value="scan">
             <button type="submit" data-testid="scan-restore-from-trash"
-                    class="px-3 py-1.5 bg-shelf-accent/20 text-shelf-accent2 rounded-lg text-xs hover:bg-shelf-accent/30 transition-colors">
+                    class="px-3 py-2 bg-shelf-accent/20 text-shelf-accent2 rounded-lg text-xs hover:bg-shelf-accent/30 transition-colors">
                 {{ _('Restore') }}
             </button>
         </form>
@@ -318,7 +319,7 @@
               hx-include="#location, #shelf-fill-location, #scan-mode" class="mt-1">
             <input type="hidden" name="code" value="{{ isbn }}">
             <button type="submit" data-testid="scan-add-copy"
-                    class="px-3 py-1 bg-shelf-accent/20 text-shelf-accent2 rounded-lg text-xs hover:bg-shelf-accent/30 transition-colors">
+                    class="px-3 py-2 bg-shelf-accent/20 text-shelf-accent2 rounded-lg text-xs hover:bg-shelf-accent/30 transition-colors">
                 {{ _('+ Another copy') }}
             </button>
         </form>
@@ -360,7 +361,7 @@
         {% if offer_manual %}
         <button type="button" data-manual-add
                 data-manual-add-title="{{ manual_add_text }}"
-                class="mt-2 px-3 py-1.5 bg-shelf-card border border-shelf-border text-shelf-text rounded-lg text-xs font-medium hover:border-shelf-accent transition-colors">
+                class="mt-2 px-3 py-2 bg-shelf-card border border-shelf-border text-shelf-text rounded-lg text-xs hover:border-shelf-accent transition-colors">
             {{ _('Add it by hand') }}
         </button>
         {% endif %}

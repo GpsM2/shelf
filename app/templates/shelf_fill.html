@@ -1,4 +1,5 @@
 {% extends "base.html" %}
+{% from "fragments/icon.html" import icon %}
 {% block title %}{{ _('Shelf Fill') }} — Shelf{% endblock %}
 {% block head %}
 <script src="{{ base_path }}/static/vendor/html5-qrcode-2.3.8.min.js"></script>
@@ -6,8 +7,13 @@
 {% endblock %}
 {% block content %}
 <div class="max-w-3xl mx-auto" x-data="shelfFillPage"{% if seed_location %} data-seed-location="{{ seed_location }}"{% elif fill_session_open %} data-seed-location=""{% endif %}{% if fill_session_open %} data-fill-session="{{ fill_session.id }}" data-seed-media-type="{{ fill_session.media_type }}" data-seed-platform="{{ fill_session.platform }}" data-seed-tags="{{ fill_session.tags }}"{% endif %}>
-    <h1 class="text-2xl font-bold mb-1">{{ _('Shelf Fill') }}</h1>
-    <p class="text-sm text-shelf-muted mb-6">{{ _("Choose the physical shelf once, then scan items onto it in the order they sit there — each scan takes the next position on that shelf. Pick a different shelf and its numbering starts again. Shelf moves a matching edition immediately. If that edition is not catalogued yet, Shelf looks it up and adds it first. Reorder any shelf later on its <span class=\"text-shelf-text\">Arrange</span> page.") }}</p>
+    <div class="flex items-start justify-between gap-4 mb-6">
+        <div class="min-w-0">
+            <h1 class="text-2xl font-bold mb-1">{{ _('Shelf Fill') }}</h1>
+            <p class="text-sm text-shelf-muted">{{ _("Choose a shelf, then scan its items in the order they stand. Items that are not in Shelf yet are looked up and added. Change the order later on the <span class=\"text-shelf-text\">Arrange</span> page.") }}</p>
+        </div>
+        {% include "fragments/scan_sounds_toggle.html" %}
+    </div>
 
     {% if fill_session_unknown %}
     <p class="text-sm text-shelf-warning mb-4" data-testid="fill-session-unknown">{{ _('That session no longer exists.') }}</p>
@@ -17,8 +23,8 @@
     {% endif %}
 
     <div class="bg-shelf-card rounded-xl border border-shelf-border p-6 mb-6">
-        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
-            <div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div class="sm:col-span-2">
                 <label for="shelf-fill-location" class="block text-sm font-medium text-shelf-muted mb-1">{{ _('Shelf location') }}</label>
                 <select id="shelf-fill-location" name="location_id" form="shelf-fill-form"
                         x-model="location" @change="persistLocation()"
@@ -68,16 +74,8 @@
         {% include "fragments/shelf_fill_summary.html" %}
     </div>
 
-    <div class="mb-6">
-        <div class="flex flex-wrap items-center gap-x-4">
-            <button @click="toggleCamera()" type="button"
-                    :class="cameraActive ? 'bg-shelf-error/20 text-shelf-error border-shelf-error/40' : 'bg-shelf-card text-shelf-muted border-shelf-border hover:text-shelf-text hover:border-shelf-accent/50'"
-                    class="border rounded-lg px-4 py-2 text-sm transition-colors mb-3">
-                <span x-show="!cameraActive">{{ _('Scan with Camera') }}</span><span x-show="cameraActive">{{ _('Stop Camera') }}</span>
-            </button>
-            {% include "fragments/scan_sounds_toggle.html" %}
-        </div>
-        <div x-show="cameraActive" x-transition class="relative max-w-md mx-auto" style="display:none">
+    <div>
+        <div x-show="cameraActive" x-transition class="relative max-w-md mx-auto mb-6" style="display:none">
             <div id="shelf-fill-camera-reader" class="rounded-xl overflow-hidden border border-shelf-border bg-black" x-show="!isZxingFallback"></div>
             <div id="shelf-fill-zxing-container" class="rounded-xl overflow-hidden border border-shelf-border bg-black" x-show="isZxingFallback" style="display:none">
                 <video id="shelf-fill-zxing-video" class="w-full" autoplay muted playsinline></video>
@@ -85,7 +83,7 @@
             <div x-show="scanPaused" x-transition class="dark absolute inset-0 bg-black/80 rounded-xl flex flex-col items-center justify-center p-4 text-center z-10" style="display:none">
                 <p x-show="scanLoading" class="text-shelf-muted text-sm mb-3">{{ _('Filing item…') }}</p>
                 <template x-if="scanResult"><div><p data-testid="overlay-title" class="text-shelf-strong font-medium text-lg mb-1" x-text="scanResult.title || scanResult.code"></p><span class="text-xs px-3 py-1 rounded-full inline-block mb-4" :class="scanResult.ok ? 'bg-shelf-success/30 text-shelf-success' : scanResult.warn ? 'bg-shelf-warning/30 text-shelf-warning' : scanResult.info ? 'bg-blue-500/30 text-blue-400' : 'bg-shelf-error/30 text-shelf-error'" x-text="scanResult.label || shelvedLabel"></span><div><a href="{{ base_path }}/login" data-scan-sign-in data-testid="overlay-sign-in" x-show="scanResult.signedOut" class="inline-flex items-center min-h-11 px-4 mb-2 text-shelf-strong text-sm font-medium underline">{{ _('Sign in') }}</a></div></div></template>
-                <button @click="resumeScanning()" type="button" class="mt-2 px-6 py-2.5 bg-shelf-accent text-white rounded-lg text-sm font-medium hover:bg-shelf-accent2 transition-colors">{{ _('Scan Next') }}</button>
+                <button @click="resumeScanning()" type="button" class="mt-2 px-4 py-2.5 bg-shelf-accent text-white rounded-lg text-sm font-medium hover:bg-shelf-accent2 transition-colors">{{ _('Scan Next') }}</button>
             </div>
         </div>
     </div>
@@ -101,16 +99,23 @@
            each submit, and an empty field sends nothing (G188). #}
         <button type="submit" data-busy-keep-enabled class="sr-only" tabindex="-1" aria-hidden="true">{{ _('Scan') }}</button>
         <div class="bg-shelf-card rounded-xl border border-shelf-border p-6 mb-6">
-            <label for="shelf-fill-barcode" class="block text-sm font-medium text-shelf-muted mb-1">{{ _('ISBN / UPC / copy barcode') }}</label>
+            <div class="flex items-center justify-between gap-2 mb-1">
+                <label for="shelf-fill-barcode" class="block text-sm font-medium text-shelf-muted">{{ _('ISBN / UPC / copy barcode') }}</label>
+                <button type="button" data-keypad-toggle data-testid="keypad-toggle" aria-controls="shelf-fill-barcode" aria-pressed="false"
+                            class="sm:hidden py-1 text-sm text-shelf-accent2 hover:underline">{{ _('Full keyboard') }}</button>
+            </div>
             <div class="flex flex-wrap gap-2">
                 <input type="text" id="shelf-fill-barcode" name="isbn" inputmode="numeric" data-keypad-field autofocus autocomplete="off" enterkeyhint="go" placeholder="{{ _('Scan or type a barcode…') }}"
-                       class="flex-1 min-w-36 bg-shelf-bg border border-shelf-border rounded-lg px-3 py-2.5 text-shelf-text text-lg font-mono focus:ring-2 focus:ring-shelf-accent focus:border-transparent outline-hidden">
+                       class="basis-full sm:basis-0 flex-1 min-w-0 bg-shelf-bg border border-shelf-border rounded-lg px-3 py-2.5 text-shelf-text text-lg font-mono focus:ring-2 focus:ring-shelf-accent focus:border-transparent outline-hidden">
                 <button type="submit" data-busy-keep-enabled data-testid="shelf-fill-submit"
-                        class="px-4 py-2.5 bg-shelf-hover text-shelf-text rounded-lg text-sm hover:bg-shelf-border transition-colors">
-                    {{ _('Scan') }}
+                        class="flex-1 sm:flex-none inline-flex items-center justify-center gap-1.5 px-4 py-2.5 bg-shelf-accent text-white rounded-lg text-sm font-medium hover:bg-shelf-accent2 transition-colors">
+                    {{ icon("scan", "size-4") }}{{ _('Scan') }}
                 </button>
-                <button type="button" data-keypad-toggle data-testid="keypad-toggle" aria-controls="shelf-fill-barcode" aria-pressed="false"
-                        class="sm:hidden px-4 py-2.5 bg-shelf-hover text-shelf-text rounded-lg text-sm hover:bg-shelf-border transition-colors">{{ _('Full keyboard') }}</button>
+                <button @click="toggleCamera()" type="button"
+                        :class="cameraActive ? 'bg-shelf-error/20 text-shelf-error border-shelf-error/40' : 'bg-shelf-card text-shelf-text border-shelf-border hover:border-shelf-accent/50'"
+                        class="flex-1 sm:flex-none inline-flex items-center justify-center gap-1.5 border rounded-lg px-4 py-2.5 text-sm whitespace-nowrap transition-colors">
+                    {{ icon("camera", "size-4") }}<span x-show="!cameraActive">{{ _('Scan with Camera') }}</span><span x-show="cameraActive" style="display:none">{{ _('Stop Camera') }}</span>
+                </button>
             </div>
             {% include "fragments/scan_queue.html" %}
         </div>

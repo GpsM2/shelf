@@ -956,7 +956,7 @@ def test_a_refused_audiobookshelf_save_keeps_every_edit(abs_card, case, bad, typ
 
 
 @pytest.mark.parametrize("edge", ["bottom", "top"])
-@pytest.mark.parametrize("width,height", [(390, 844), (1280, 560)], ids=["phone", "desktop"])
+@pytest.mark.parametrize("width,height", [(390, 740), (1280, 560)], ids=["phone", "desktop"])
 def test_an_audiobookshelf_refusal_at_the_window_edge_shows_whole_with_save(abs_card, width, height, edge):
     """The card is the first on the page, so only a low window has Save at its end.
     Each refusal comes twice: the second takes the first one's place."""

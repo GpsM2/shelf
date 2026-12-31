@@ -1,4 +1,5 @@
 {% extends "base.html" %}
+{% from "fragments/icon.html" import icon %}
 {% block title %}{{ _('Journal') }} — Shelf{% endblock %}
 {% block content %}
 {#- The reader's own entries across every item, newest first (reading life,
@@ -15,12 +16,12 @@
         {% for key, label in filters %}
         <a href="{{ base_path }}{{ filter_urls[key] }}" data-testid="journal-filter-{{ key or 'all' }}"
            {% if kind == key %}aria-current="page"{% endif %}
-           class="px-3 py-2 rounded-lg text-sm border border-shelf-border {% if kind == key %}bg-shelf-accent text-white{% else %}bg-shelf-card text-shelf-muted hover:text-shelf-text{% endif %} transition-colors">{{ label }}</a>
+           class="px-4 py-2 rounded-lg text-sm border border-shelf-border {% if kind == key %}bg-shelf-accent/20 text-shelf-accent2{% else %}bg-shelf-card text-shelf-muted hover:text-shelf-text{% endif %} transition-colors">{{ label }}</a>
         {% endfor %}
     </nav>
 
     {% if not entries %}
-    <p class="text-sm text-shelf-muted" data-testid="journal-page-empty">{{ _('No entries yet. Add one from an item you are reading.') }}</p>
+    <p class="bg-shelf-card border border-shelf-border rounded-xl p-6 text-sm text-shelf-muted" data-testid="journal-page-empty">{{ _('No entries yet. Add one from an item you are reading.') }}</p>
     {% else %}
     <ul class="space-y-4" data-testid="journal-list">
         {% for e in entries %}
@@ -48,7 +49,7 @@
                     {% endif %}
                     {% if e.kind == 'quote' %}<span>{{ _('Quote') }}</span>{% endif %}
                 </div>
-                {% if e.body %}<p class="mt-1 text-sm text-shelf-text whitespace-pre-line wrap-anywhere{% if e.kind == 'quote' %} italic{% endif %}" data-testid="journal-row-body">{{ e.body }}</p>{% endif %}
+                {% if e.body %}<p class="mt-1 text-sm text-shelf-text whitespace-pre-line wrap-anywhere" data-testid="journal-row-body">{{ e.body }}</p>{% endif %}
                 {% if e.quote_ref %}<p class="mt-0.5 text-xs text-shelf-muted whitespace-pre-line wrap-anywhere" data-testid="journal-row-ref">— {{ e.quote_ref }}</p>{% endif %}
             </div>
         </li>
@@ -58,8 +59,8 @@
 
     {% if prev_url or next_url %}
     <div class="mt-6 flex items-center gap-2">
-        {% if prev_url %}<a href="{{ base_path }}{{ prev_url }}" data-testid="journal-prev" class="px-3 py-2 bg-shelf-hover text-shelf-text rounded-lg text-sm hover:bg-shelf-border transition-colors">&larr; {{ _('Previous') }}</a>{% endif %}
-        {% if next_url %}<a href="{{ base_path }}{{ next_url }}" data-testid="journal-next" class="px-3 py-2 bg-shelf-hover text-shelf-text rounded-lg text-sm hover:bg-shelf-border transition-colors">{{ _('Next') }} &rarr;</a>{% endif %}
+        {% if prev_url %}<a href="{{ base_path }}{{ prev_url }}" data-testid="journal-prev" class="inline-flex items-center gap-1.5 px-4 py-2 bg-shelf-hover text-shelf-text rounded-lg text-sm hover:bg-shelf-border transition-colors">{{ icon("arrow-left", "size-4") }}{{ _('Previous') }}</a>{% endif %}
+        {% if next_url %}<a href="{{ base_path }}{{ next_url }}" data-testid="journal-next" class="inline-flex items-center gap-1.5 px-4 py-2 bg-shelf-hover text-shelf-text rounded-lg text-sm hover:bg-shelf-border transition-colors">{{ _('Next') }}{{ icon("arrow-right", "size-4") }}</a>{% endif %}
     </div>
     {% endif %}
 </div>

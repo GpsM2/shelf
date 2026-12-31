@@ -282,7 +282,7 @@ def test_the_test_message_of_the_account_page(client, sent, language, mark):
     resp = client.post("/api/account/notify-test", json={}, headers={"Accept-Language": "fr"})
     assert resp.json()["ok"] is True
     assert sent == {DE_URL: [{"title": mark + "Shelf test notification",
-                              "message": mark + "Notifications from Shelf are working!"}]}
+                              "message": mark + "Notifications from Shelf are working"}]}
 
 
 def test_the_test_message_of_the_server_wide_url(client, sent, monkeypatch):

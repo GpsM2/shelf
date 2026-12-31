@@ -33,7 +33,7 @@ def _title(what: str, library: str | None = None) -> str:
 
 @_spoken
 def test_message() -> tuple[str, str]:
-    return i18n.gettext("Shelf test notification"), i18n.gettext("Notifications from Shelf are working!")
+    return i18n.gettext("Shelf test notification"), i18n.gettext("Notifications from Shelf are working")
 
 
 test_message.__test__ = False  # not a test, for a module that imports it by name

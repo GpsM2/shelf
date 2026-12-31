@@ -91,7 +91,7 @@ def _share_link(pg, base):
     pg.get_by_test_id("tab-data").click()
     button = pg.locator("button[data-token]").first
     link = f"{base}/share/{button.get_attribute('data-token')}"
-    return button, link, "Copied!", "Copy link"
+    return button, link, "Copied", "Copy link"
 
 
 def _api_token(pg, base):

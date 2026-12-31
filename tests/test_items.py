@@ -2629,6 +2629,18 @@ class TestManualAddEntryPoints:
         assert f'href="/scan?add=manual&from={item_id}"' in resp.text
         assert "Add another like this" in resp.text
 
+    def test_item_page_icon_buttons_keep_their_names(self, editor_client, db):
+        """An icon alone names nothing: each control has a tooltip and hidden text."""
+        item_id = _insert_item(db, title="Icon Book", isbn="9789000011148")
+        db.commit()
+
+        html = editor_client.get(f"/item/{item_id}").text
+        bar = html.split('data-testid="item-actions"')[1].split("</div>")[0]
+        names = ["Edit", "Add another like this", "Delete"]
+        assert re.findall(r'title="([^"]+)"', bar) == names
+        assert re.findall(r'<span class="sr-only">([^<]+)</span>', bar) == names
+        assert bar.count('aria-hidden="true"') == bar.count(' d="M') == len(names)
+
     def test_item_page_does_not_offer_add_another_like_this_for_viewer(self, viewer_client, db):
         item_id = _insert_item(db, title="Manual Add Entry Point Viewer Book", isbn="9789000011131")
         db.commit()

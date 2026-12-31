@@ -111,16 +111,8 @@ function scanPage() {
         manualOpen: false,
         recentScansRequest: 0,
 
-        modes: [
-            {id: 'add', label: t('Add')},
-            {id: 'wishlist', label: t('Wishlist')},
-            {id: 'lend', label: t('Lend')},
-            {id: 'return', label: t('Return')},
-            {id: 'move', label: t('Move')},
-            {id: 'inventory', label: t('Inventory')},
-            {id: 'lookup', label: t('Lookup')},
-            {id: 'quick_rate', label: t('Quick Rate')},
-        ],
+        // The buttons are drawn by scan.html; this list is what `mode` may be.
+        modes: ['add', 'wishlist', 'lend', 'return', 'move', 'inventory', 'lookup', 'quick_rate'],
 
         // Alpine's CSP build can't call t() in an expression: the scan form's
         // mode- and type-dependent wording comes from these getters.
@@ -129,6 +121,11 @@ function scanPage() {
         },
         get barcodeOnly() {
             return ['lend', 'return', 'move', 'inventory', 'lookup', 'quick_rate'].indexOf(this.mode) !== -1;
+        },
+        // Tags take the whole row when the other fields leave them alone on it.
+        get tagsWide() {
+            var platform = this.mediaType === 'video_game' || this.mediaType === 'auto';
+            return (this.mode === 'add') === platform;
         },
         get barcodeLabel() { return this.barcodeOnly ? t('Barcode') : t('ISBN / UPC'); },
         get barcodePlaceholder() {
@@ -262,7 +259,7 @@ function scanPage() {
             // by the same check regardless of why it is unknown.
             var offEl = document.querySelector('[data-off-modes]');
             var offModes = (offEl && offEl.dataset.offModes) ? offEl.dataset.offModes.split(' ') : [];
-            this.modes = this.modes.filter(function(m) { return offModes.indexOf(m.id) === -1; });
+            this.modes = this.modes.filter(function(m) { return offModes.indexOf(m) === -1; });
             // An audit report's Add link seeds Add mode and a code on the
             // root; a location page's Audit link seeds Inventory mode and a
             // location. A seed wins over the stored value. The code is put in
@@ -291,7 +288,7 @@ function scanPage() {
             }
             var codeEl = document.querySelector('[data-seed-code]');
             var seedCode = codeEl ? (codeEl.dataset.seedCode || '') : '';
-            if (!this.modes.some(function(m) { return m.id === self.mode; })) {
+            if (this.modes.indexOf(this.mode) === -1) {
                 this.mode = 'add';
                 setScanPref('shelf_scan_mode', 'add');
             }

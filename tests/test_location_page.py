@@ -60,7 +60,7 @@ def _link(html, testid):
     if tag is None:
         return None
     href = re.search(r'href="([^"]*)"', tag.group(0)).group(1)
-    return html_mod.unescape(href), html_mod.unescape(tag.group(1)).strip()
+    return html_mod.unescape(href), html_mod.unescape(re.sub(r"<[^>]+>", "", tag.group(1))).strip()
 
 
 def _numbers(html, testid):

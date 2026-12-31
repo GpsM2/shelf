@@ -10,4 +10,4 @@
         hx-post="{{ base_path }}/api/items/{{ item.id }}/reads/{{ r.id }}/delete" hx-target="#reading-status-section" hx-swap="outerHTML"
         hx-vals='{"entries": "{{ r.entries }}"}'{% if stale %} autofocus{% endif %}
         hx-confirm="{% if status_labels(item.media_type).key != 'read' %}{% if r.entries %}{{ ngettext('Delete this from the history, with its %(num)d journal entry?', 'Delete this from the history, with its %(num)d journal entries?', r.entries) }}{% else %}{{ _('Delete this from the history?') }}{% endif %}{% elif r.entries %}{{ ngettext('Delete this read and its %(num)d journal entry?', 'Delete this read and its %(num)d journal entries?', r.entries) }}{% else %}{{ _('Delete this read?') }}{% endif %}"
-        class="px-3 py-2 rounded-lg text-xs font-medium border border-shelf-border bg-shelf-card text-shelf-muted hover:text-shelf-text transition-colors hover:text-shelf-error">{{ _('Delete') }}</button>
+        class="px-3 py-2 rounded-lg text-xs border border-shelf-border bg-shelf-card text-shelf-muted hover:text-shelf-text transition-colors hover:text-shelf-error">{{ _('Delete') }}</button>

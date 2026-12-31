@@ -193,7 +193,7 @@ def test_every_settings_tab_can_be_read_in_light(light, shelf, width):
     expect(tabs).to_have_count(5)
     for i in range(5):
         tabs.nth(i).click()
-        expect(tabs.nth(i)).to_have_class(re.compile(r"\bborder-shelf-accent/40\b"))
+        expect(tabs.nth(i)).to_have_attribute("aria-pressed", "true")
         assert_readable(page, tabs.nth(i).get_attribute("data-testid"), 15)
 
 

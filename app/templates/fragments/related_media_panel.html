@@ -1,8 +1,7 @@
 <section id="related-media-panel" class="mb-6" data-related-media-panel>
     <div class="flex items-center justify-between gap-3 mb-2">
         <div>
-            <p class="text-xs font-semibold uppercase tracking-wider text-shelf-muted">{{ _('Related media') }}</p>
-            <p class="text-xs text-shelf-muted mt-1">{{ _('Shelf links an audiobook or ebook to its print copy when the title and first author match. Connect related works, adaptations or other formats here.') }}</p>
+            <p class="text-sm font-medium text-shelf-muted">{{ _('Related media') }}</p>
         </div>
     </div>
 
@@ -35,6 +34,7 @@
     <details class="rounded-lg border border-shelf-border bg-shelf-bg p-3">
         <summary class="cursor-pointer text-sm text-shelf-accent2">{{ _('Link another catalogue item') }}</summary>
         <div class="mt-3">
+            <p class="mb-3 text-xs text-shelf-muted">{{ _('Shelf links an audiobook or ebook to its print copy when the title and first author match. Connect related works, adaptations or other formats here.') }}</p>
             <input type="search" name="q" placeholder="{{ _('Search title, creator or series…') }}" maxlength="120"
                    hx-get="{{ base_path }}/api/related-media/items/{{ item.id }}/search{% if back.key %}?from={{ back.key }}{% endif %}"
                    hx-trigger="keyup changed delay:300ms"

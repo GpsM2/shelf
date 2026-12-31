@@ -1,4 +1,5 @@
 {% extends "base.html" %}
+{% from "fragments/icon.html" import icon %}
 {% block head %}
 {# Millimetre geometry from the preset (copy_labels.PRESETS). In print only
    the sheets show, pinned to the page origin with no page margin, so the
@@ -42,9 +43,9 @@
             </p>
         </div>
         <div class="flex flex-wrap items-center gap-2">
-            {% if prev_url %}<a href="{{ base_path }}{{ prev_url }}" data-testid="labels-sheet-prev" class="px-3 py-2 bg-shelf-hover text-shelf-text rounded-lg text-sm hover:bg-shelf-border transition-colors">&larr; {{ _('Previous') }}</a>{% endif %}
-            {% if next_url %}<a href="{{ base_path }}{{ next_url }}" data-testid="labels-sheet-next" class="px-3 py-2 bg-shelf-hover text-shelf-text rounded-lg text-sm hover:bg-shelf-border transition-colors">{{ _('Next') }} &rarr;</a>{% endif %}
-            {% if count %}<button type="button" data-print-page class="px-4 py-2 bg-shelf-accent text-white rounded-lg text-sm hover:bg-shelf-accent2 transition-colors">{{ _('Print') }}</button>{% endif %}
+            {% if prev_url %}<a href="{{ base_path }}{{ prev_url }}" data-testid="labels-sheet-prev" class="inline-flex items-center gap-1.5 px-4 py-2 bg-shelf-hover text-shelf-text rounded-lg text-sm hover:bg-shelf-border transition-colors">{{ icon("arrow-left", "size-4") }}{{ _('Previous') }}</a>{% endif %}
+            {% if next_url %}<a href="{{ base_path }}{{ next_url }}" data-testid="labels-sheet-next" class="inline-flex items-center gap-1.5 px-4 py-2 bg-shelf-hover text-shelf-text rounded-lg text-sm hover:bg-shelf-border transition-colors">{{ _('Next') }}{{ icon("arrow-right", "size-4") }}</a>{% endif %}
+            {% if count %}<button type="button" data-print-page class="inline-flex items-center gap-1.5 px-4 py-2 bg-shelf-accent text-white rounded-lg text-sm hover:bg-shelf-accent2 transition-colors">{{ icon("printer", "size-4") }}{{ _('Print') }}</button>{% endif %}
             {% block back_link %}{% endblock %}
         </div>
     </div>
@@ -69,7 +70,7 @@
                    {% if offset %}aria-describedby="labels-sheet-start-hint"{% endif %}
                    class="w-24 bg-shelf-bg border border-shelf-border rounded-lg px-3 py-2 text-shelf-text">
         </div>
-        <button type="submit" class="px-4 py-2 bg-shelf-hover text-shelf-text rounded-lg text-sm hover:bg-shelf-border transition-colors">{{ _('Update sheet') }}</button>
+        <button type="submit" class="inline-flex items-center gap-1.5 px-4 py-2 bg-shelf-hover text-shelf-text rounded-lg text-sm hover:bg-shelf-border transition-colors">{{ icon("refresh", "size-4") }}{{ _('Update sheet') }}</button>
     </form>
     {% if offset %}
     <p id="labels-sheet-start-hint" data-testid="labels-sheet-start-hint" class="text-sm text-shelf-muted">{{ _('Start at label only affects the first sheet of the run. This continuation starts on a fresh sheet.') }}</p>

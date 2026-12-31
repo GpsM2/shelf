@@ -249,7 +249,7 @@ def test_the_series_watch_button(editor_client, db, catalog):
 
     def label(name):
         card = _card(editor_client.get("/series").text, name)
-        return _between(card, 'data-testid="watch-series"', "</button>").split(">", 1)[1]
+        return re.sub(r"<[^>]*>", "", _between(card, 'data-testid="watch-series"', "</button>").split(">", 1)[1])
 
     assert (label("Dune"), label("Expanse")) == ("Watching", "Watch for new volumes")
     # The plain "Watching" is the status of a film somebody is watching now.

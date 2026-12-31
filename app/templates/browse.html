@@ -1,4 +1,5 @@
 {% extends "base.html" %}
+{% from "fragments/icon.html" import icon %}
 {% block title %}{{ _('Browse') }} — Shelf{% endblock %}
 {# Clear the Add link below, which only these roles see: keep this check equal to the one in the content block. #}
 {% block toast_offset %}{% if user and user.role in ('admin', 'editor') %}bottom-20{% else %}{{ super() }}{% endif %}{% endblock %}
@@ -12,9 +13,7 @@
     <div x-show="!selectMode" x-cloak class="order-1 h-14">
         <a href="{{ base_path }}/scan?mode=add" data-testid="browse-add"
            class="no-print fixed bottom-4 right-4 z-30 inline-flex h-12 items-center gap-2 rounded-full bg-shelf-accent px-4 text-sm font-semibold text-white shadow-lg transition-colors hover:bg-shelf-accent2 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-shelf-accent">
-            <svg class="size-5" aria-hidden="true" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-width="2" d="M12 5v14M5 12h14"/>
-            </svg>
+            {{ icon("plus") }}
             {{ _('Add') }}
         </a>
     </div>
@@ -51,7 +50,7 @@
                 {% endfor %}
             </select>
             <button aria-label="{{ _('Apply') }}: {{ _('Location') }}" @click="bulkUpdate({location_id: parseInt(bulkLocationVal) || null})" x-show="bulkLocationVal"
-                    class="px-3 py-1 bg-shelf-accent text-white rounded-lg text-xs">{{ _('Apply') }}</button>
+                    class="px-3 py-2 bg-shelf-accent text-white rounded-lg text-xs">{{ _('Apply') }}</button>
             <select x-model="bulkTypeVal" aria-label="{{ _('Type') }}" class="bg-shelf-bg border border-shelf-border rounded-lg px-2 py-1 text-sm text-shelf-text">
                 <option value="">{{ _('Change type...') }}</option>
                 {% for key, label in media_types.items() %}
@@ -59,7 +58,7 @@
                 {% endfor %}
             </select>
             <button aria-label="{{ _('Apply') }}: {{ _('Type') }}" @click="bulkUpdate({media_type: bulkTypeVal})" x-show="bulkTypeVal"
-                    class="px-3 py-1 bg-shelf-accent text-white rounded-lg text-xs">{{ _('Apply') }}</button>
+                    class="px-3 py-2 bg-shelf-accent text-white rounded-lg text-xs">{{ _('Apply') }}</button>
             {% set bsl = status_labels(none) %}
             <select x-model="bulkStatusVal" aria-label="{{ _('Status') }}" class="bg-shelf-bg border border-shelf-border rounded-lg px-2 py-1 text-sm text-shelf-text">
                 <option value="">{{ _('Set status...') }}</option>
@@ -69,14 +68,14 @@
                 <option value="__clear__">{{ _('Clear Status') }}</option>
             </select>
             <button aria-label="{{ _('Apply') }}: {{ _('Status') }}" @click="bulkUpdate({reading_status: bulkStatusVal === '__clear__' ? '' : bulkStatusVal})" x-show="bulkStatusVal"
-                    class="px-3 py-1 bg-shelf-accent text-white rounded-lg text-xs">{{ _('Apply') }}</button>
+                    class="px-3 py-2 bg-shelf-accent text-white rounded-lg text-xs">{{ _('Apply') }}</button>
             <select x-model="bulkWishlistVal" aria-label="{{ _('Wishlist') }}" class="bg-shelf-bg border border-shelf-border rounded-lg px-2 py-1 text-sm text-shelf-text">
                 <option value="">{{ _('Wishlist...') }}</option>
                 <option value="add">{{ _('Add to wishlist') }}</option>
                 <option value="remove">{{ _('Remove from wishlist') }}</option>
             </select>
             <button aria-label="{{ _('Apply') }}: {{ _('Wishlist') }}" @click="bulkUpdate({wishlisted: bulkWishlistVal === 'add'})" x-show="bulkWishlistVal"
-                    class="px-3 py-1 bg-shelf-accent text-white rounded-lg text-xs">{{ _('Apply') }}</button>
+                    class="px-3 py-2 bg-shelf-accent text-white rounded-lg text-xs">{{ _('Apply') }}</button>
             <!-- Series is a text input rather than a <select> (any name is
                  valid, existing ones autocomplete), so it needs an explicit
                  label — unlabelled it reads as a gap between the dropdowns. -->
@@ -91,9 +90,9 @@
                     {% endfor %}
                 </datalist>
                 <button aria-label="{{ _('Apply') }}: {{ _('Series') }}" @click="bulkUpdate({series_name: bulkSeriesVal})" :disabled="!bulkSeriesVal"
-                        class="px-3 py-1 bg-shelf-accent text-white rounded-lg text-xs disabled:opacity-40 disabled:cursor-not-allowed">{{ _('Apply') }}</button>
+                        class="px-3 py-2 bg-shelf-accent text-white rounded-lg text-xs disabled:opacity-40 disabled:cursor-not-allowed">{{ _('Apply') }}</button>
                 <button @click="bulkUpdate({series_name: '__clear__'})" aria-label="{{ _('Clear') }}: {{ _('Series') }}"
-                        class="px-3 py-1 bg-shelf-bg border border-shelf-border text-shelf-muted rounded-lg text-xs hover:text-shelf-text">{{ _('Clear') }}</button>
+                        class="px-3 py-2 bg-shelf-bg border border-shelf-border text-shelf-muted rounded-lg text-xs hover:text-shelf-text">{{ _('Clear') }}</button>
             </div>
             <div class="flex items-center flex-wrap gap-1.5 sm:pl-3 sm:border-l border-shelf-border" data-testid="bulk-language">
                 <label for="bulk-language-select" class="text-sm text-shelf-muted shrink-0">{{ _('Language') }}</label>
@@ -105,9 +104,9 @@
                     {% endfor %}
                 </select>
                 <button aria-label="{{ _('Apply') }}: {{ _('Language') }}" @click="bulkUpdate({language: bulkLanguageVal})" :disabled="!bulkLanguageVal" data-testid="bulk-language-apply"
-                        class="px-3 py-1 bg-shelf-accent text-white rounded-lg text-xs disabled:opacity-40 disabled:cursor-not-allowed">{{ _('Apply') }}</button>
+                        class="px-3 py-2 bg-shelf-accent text-white rounded-lg text-xs disabled:opacity-40 disabled:cursor-not-allowed">{{ _('Apply') }}</button>
                 <button @click="bulkUpdate({language: '__clear__'})" aria-label="{{ _('Clear') }}: {{ _('Language') }}" data-testid="bulk-language-clear"
-                        class="px-3 py-1 bg-shelf-bg border border-shelf-border text-shelf-muted rounded-lg text-xs hover:text-shelf-text">{{ _('Clear') }}</button>
+                        class="px-3 py-2 bg-shelf-bg border border-shelf-border text-shelf-muted rounded-lg text-xs hover:text-shelf-text">{{ _('Clear') }}</button>
             </div>
             <div class="flex items-center flex-wrap gap-1.5 sm:pl-3 sm:border-l border-shelf-border" data-testid="bulk-disc-format">
                 <label for="bulk-disc-format-select" class="text-sm text-shelf-muted shrink-0">{{ _('Disc format') }}</label>
@@ -119,9 +118,9 @@
                     {% endfor %}
                 </select>
                 <button aria-label="{{ _('Apply') }}: {{ _('Disc format') }}" @click="bulkUpdate({disc_format: bulkDiscFormatVal})" :disabled="!bulkDiscFormatVal" data-testid="bulk-disc-format-apply"
-                        class="px-3 py-1 bg-shelf-accent text-white rounded-lg text-xs disabled:opacity-40 disabled:cursor-not-allowed">{{ _('Apply') }}</button>
+                        class="px-3 py-2 bg-shelf-accent text-white rounded-lg text-xs disabled:opacity-40 disabled:cursor-not-allowed">{{ _('Apply') }}</button>
                 <button @click="bulkUpdate({disc_format: '__clear__'})" aria-label="{{ _('Clear') }}: {{ _('Disc format') }}" data-testid="bulk-disc-format-clear"
-                        class="px-3 py-1 bg-shelf-bg border border-shelf-border text-shelf-muted rounded-lg text-xs hover:text-shelf-text">{{ _('Clear') }}</button>
+                        class="px-3 py-2 bg-shelf-bg border border-shelf-border text-shelf-muted rounded-lg text-xs hover:text-shelf-text">{{ _('Clear') }}</button>
             </div>
             {% endif %}
             {% if user and user.role in ('admin', 'editor') %}
@@ -139,9 +138,9 @@
                     {% endfor %}
                 </datalist>
                 <button @click="bulkTags('add')" :disabled="!bulkTagVal" data-testid="bulk-tag-add"
-                        class="px-3 py-1 bg-shelf-accent text-white rounded-lg text-xs disabled:opacity-40 disabled:cursor-not-allowed">{{ _('Add tag') }}</button>
+                        class="px-3 py-2 bg-shelf-accent text-white rounded-lg text-xs disabled:opacity-40 disabled:cursor-not-allowed">{{ _('Add tag') }}</button>
                 <button @click="bulkTags('remove')" :disabled="!bulkTagVal" data-testid="bulk-tag-remove"
-                        class="px-3 py-1 bg-shelf-bg border border-shelf-border text-shelf-muted rounded-lg text-xs hover:text-shelf-text disabled:opacity-40 disabled:cursor-not-allowed">{{ _('Remove tag') }}</button>
+                        class="px-3 py-2 bg-shelf-bg border border-shelf-border text-shelf-muted rounded-lg text-xs hover:text-shelf-text disabled:opacity-40 disabled:cursor-not-allowed">{{ _('Remove tag') }}</button>
             </div>
             <div class="flex items-center flex-wrap gap-1.5 sm:pl-3 sm:border-l border-shelf-border" data-testid="bulk-visibility">
                 <label for="bulk-visibility-select" class="text-sm text-shelf-muted shrink-0">{{ _('Visibility') }}</label>
@@ -152,7 +151,7 @@
                     <option value="private">{{ _('Owners and members only') }}</option>
                 </select>
                 <button aria-label="{{ _('Apply') }}: {{ _('Visibility') }}" @click="bulkVisibility()" x-show="bulkVisibilityVal" data-testid="bulk-visibility-apply"
-                        class="px-3 py-1 bg-shelf-accent text-white rounded-lg text-xs">{{ _('Apply') }}</button>
+                        class="px-3 py-2 bg-shelf-accent text-white rounded-lg text-xs">{{ _('Apply') }}</button>
             </div>
             {% if feature_on('digitization') %}
             <!-- No name on the select: the filter's control is found by [name="digitization"]. -->
@@ -166,17 +165,17 @@
                     {% endfor %}
                 </select>
                 <button aria-label="{{ _('Apply') }}: {{ _('Digitization (every disc)') }}" @click="bulkDigitization()" x-show="bulkDigitizationVal" data-testid="bulk-digitization-apply"
-                        class="px-3 py-1 bg-shelf-accent text-white rounded-lg text-xs">{{ _('Apply') }}</button>
+                        class="px-3 py-2 bg-shelf-accent text-white rounded-lg text-xs">{{ _('Apply') }}</button>
             </div>
             {% endif %}
             {% endif %}
-            <button @click="bulkDelete()" class="px-3 py-1 bg-shelf-error/20 text-shelf-error rounded-lg text-xs ml-auto">{{ _('Delete Selected') }}</button>
+            <button @click="bulkDelete()" class="px-3 py-2 bg-shelf-error/20 text-shelf-error rounded-lg text-xs ml-auto">{{ _('Delete Selected') }}</button>
             </div>
         </div>
     </div>
 
     <!-- Header + Filters -->
-    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
+    <div class="flex flex-col gap-3 mb-6">
         <!-- flex-wrap: the h1 is whitespace-nowrap and carries the item count,
              so this row's width grows with the number of digits in it -- a
              4-digit collection overflowed a 320px viewport while a 1-digit one
@@ -184,29 +183,29 @@
              fitting only until the library grows. -->
         <!-- relative below sm only: the Saved searches panel spans this row there,
              because its button can wrap to any place in it. -->
-        <div class="relative sm:static flex flex-wrap items-center gap-3">
-            <h1 class="text-2xl font-bold whitespace-nowrap">{{ _('Collection') }} <span id="collection-count" class="text-shelf-muted text-lg font-normal">({{ filtered_total }})</span></h1>
+        <div class="relative sm:static flex flex-wrap items-center gap-2">
+            <h1 class="mr-2 text-2xl font-bold whitespace-nowrap">{{ _('Collection') }} <span id="collection-count" class="text-shelf-muted text-lg font-normal">({{ filtered_total }})</span></h1>
             <!-- View toggle -->
             <div class="flex items-center shrink-0 bg-shelf-card border border-shelf-border rounded-lg overflow-hidden" data-testid="view-toggle">
                 <button @click="setView('grid')" :aria-pressed="viewMode === 'grid'" :class="viewMode === 'grid' ? 'bg-shelf-accent/20 text-shelf-accent2' : 'text-shelf-muted hover:text-shelf-text'"
-                        class="p-1.5 transition-colors" title="{{ _('Grid view') }}" data-testid="view-grid">
-                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zm10 0a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zm10 0a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z"/></svg>
+                        class="p-2.5 transition-colors" title="{{ _('Grid view') }}" data-testid="view-grid">
+                    {{ icon("grid", "size-4") }}
                 </button>
                 <button @click="setView('list')" :aria-pressed="viewMode === 'list'" :class="viewMode === 'list' ? 'bg-shelf-accent/20 text-shelf-accent2' : 'text-shelf-muted hover:text-shelf-text'"
-                        class="p-1.5 transition-colors" title="{{ _('List view') }}" data-testid="view-list">
-                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg>
+                        class="p-2.5 transition-colors" title="{{ _('List view') }}" data-testid="view-list">
+                    {{ icon("menu", "size-4") }}
                 </button>
             </div>
             {# A viewer may do none of the actions. #}
             {% if user and user.role in ('admin', 'editor') %}
-            <!-- Select mode -->
+            <!-- Select mode. sm:relative: below sm its tip hangs from the row, or it would leave the screen. -->
             <div class="shrink-0 sm:relative">
                 <button @click="toggleSelectMode()"
                         @mouseenter="maybeShowSelectTip()"
                         @mouseleave="showSelectTip = false"
                         :class="selectMode ? 'bg-shelf-accent/20 text-shelf-accent2' : 'bg-shelf-card text-shelf-muted'"
-                        class="px-3 py-1 rounded-lg text-xs border border-shelf-border hover:border-shelf-accent/50 transition-colors">
-                    <span x-text="selectModeLabel"></span>
+                        class="inline-flex items-center gap-1.5 min-h-9 px-2.5 rounded-lg text-xs border border-shelf-border hover:border-shelf-accent/50 transition-colors">
+                    {{ icon("check-circle", "size-4") }}<span x-text="selectModeLabel"></span>
                 </button>
                 <!-- First-use tooltip. It takes no clicks: it can hang over a
                      button that wrapped onto the next line. Below sm it takes the
@@ -223,9 +222,9 @@
                 <button type="button" x-ref="savedButton" @click="savedOpen = !savedOpen"
                         :aria-expanded="savedOpen" aria-controls="saved-searches-panel"
                         :class="savedOpen ? 'bg-shelf-accent/20 text-shelf-accent2' : 'bg-shelf-card text-shelf-muted'"
-                        class="px-3 py-1 rounded-lg text-xs border border-shelf-border hover:border-shelf-accent/50 transition-colors"
-                        data-testid="saved-searches-button">
-                    {{ _('Saved searches') }}
+                        class="inline-flex items-center gap-1.5 min-h-9 px-2.5 rounded-lg text-xs border border-shelf-border hover:border-shelf-accent/50 transition-colors"
+                        title="{{ _('Saved searches') }}" data-testid="saved-searches-button">
+                    {{ icon("bookmark", "size-4") }}<span class="sr-only lg:not-sr-only">{{ _('Saved searches') }}</span>
                 </button>
                 <div id="saved-searches-panel" x-show="savedOpen" x-cloak
                      class="absolute top-full inset-x-0 sm:right-auto mt-2 sm:w-80 max-h-112 overflow-y-auto bg-shelf-card border border-shelf-border rounded-lg p-4 shadow-xl z-50"
@@ -234,10 +233,10 @@
                 </div>
             </div>
             <template x-if="selectMode">
-                <div class="flex items-center gap-1">
-                    <button @click="selectAll()" class="px-2 py-1 rounded-sm text-xs text-shelf-muted hover:text-shelf-accent2 transition-colors">{{ _('Select All') }}</button>
+                <div class="flex items-center gap-2">
+                    <button @click="selectAll()" class="inline-flex items-center gap-1.5 min-h-9 px-2.5 rounded-lg text-xs bg-shelf-card text-shelf-muted border border-shelf-border hover:border-shelf-accent/50 transition-colors">{{ icon("check", "size-4") }}{{ _('Select All') }}</button>
                     <!-- invisible, not x-show: its place is kept, so the first tap moves no card. -->
-                    <button @click="deselectAll()" :class="selectedIds.length > 0 ? '' : 'invisible'" class="px-2 py-1 rounded-sm text-xs text-shelf-muted hover:text-shelf-accent2 transition-colors">{{ _('Deselect All') }}</button>
+                    <button @click="deselectAll()" :class="selectedIds.length > 0 ? '' : 'invisible'" class="inline-flex items-center gap-1.5 min-h-9 px-2.5 rounded-lg text-xs bg-shelf-card text-shelf-muted border border-shelf-border hover:border-shelf-accent/50 transition-colors">{{ icon("x", "size-4") }}{{ _('Deselect All') }}</button>
                 </div>
             </template>
             <!-- Column picker (list view only) -->
@@ -245,7 +244,7 @@
                 <button @click="columnsOpen = !columnsOpen"
                         :aria-expanded="columnsOpen"
                         :class="columnsOpen ? 'bg-shelf-accent/20 text-shelf-accent2' : 'bg-shelf-card text-shelf-muted'"
-                        class="px-3 py-1 rounded-lg text-xs border border-shelf-border hover:border-shelf-accent/50 transition-colors"
+                        class="inline-flex items-center min-h-9 px-2.5 rounded-lg text-xs border border-shelf-border hover:border-shelf-accent/50 transition-colors"
                         data-testid="column-picker">
                     {{ _('Columns') }}
                 </button>
@@ -275,56 +274,71 @@
                     hx-get="{{ base_path }}/api/browse/random" hx-include="{{ filter_includes(riders=False) }}" hx-swap="none"
                     aria-label="{{ _('Surprise me: open a random item from these results') }}"
                     title="{{ _('Open a random item from these results') }}"
-                    class="shrink-0 px-3 py-1 rounded-lg text-xs border border-shelf-border bg-shelf-card text-shelf-muted hover:border-shelf-accent/50 transition-colors">{{ _('Surprise me') }}</button>
+                    class="shrink-0 inline-flex items-center gap-1.5 min-h-9 px-2.5 rounded-lg text-xs border border-shelf-border bg-shelf-card text-shelf-muted hover:border-shelf-accent/50 transition-colors">{{ icon("cube", "size-4") }}<span class="sr-only lg:not-sr-only">{{ _('Surprise me') }}</span></button>
+            <div x-show="viewMode === 'grid'" class="min-w-0 max-w-full w-full sm:w-auto sm:ml-auto no-print">
+                {% include "fragments/cover_size_control.html" %}
+            </div>
         </div>
-        <div x-show="viewMode === 'grid'" class="min-w-0 max-w-full no-print">
-            {% include "fragments/cover_size_control.html" %}
-        </div>
-        <!-- Filters: shown inline on large screens, collapsible on small -->
-        <div class="flex items-center gap-2 sm:hidden">
-            <button @click="filtersOpen = !filtersOpen"
-                    class="flex items-center gap-1.5 px-3 py-2 bg-shelf-card border border-shelf-border rounded-lg text-sm text-shelf-muted hover:text-shelf-text transition-colors">
-                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 4a1 1 0 011-1h16a1 1 0 011 1v2.586a1 1 0 01-.293.707l-6.414 6.414a1 1 0 00-.293.707V17l-4 4v-6.586a1 1 0 00-.293-.707L3.293 7.293A1 1 0 013 6.586V4z"/></svg>
+        <!-- One row for the controls used most; the rest fold into the panel
+             below. browse.js remembers whether it was open. -->
+        {% set f = initial_filters or {} %}
+        <div class="flex flex-wrap items-center gap-2">
+            <input type="search" name="q" data-testid="search-input" aria-label="{{ filter_label('q') }}" placeholder="{{ _('Search...') }}" value="{{ initial_query or '' }}"
+                   x-model="searchQuery"
+                   @input="followSearch()"
+                   hx-get="{{ base_path }}/api/search" hx-trigger="input delay:300ms" hx-target="#item-grid" hx-sync="#item-grid:replace"
+                   hx-include="{{ filter_includes('q') }}"
+                   class="bg-shelf-card border border-shelf-border rounded-lg px-3 py-2 text-sm text-shelf-text focus:ring-2 focus:ring-shelf-accent focus:border-transparent outline-hidden flex-1 min-w-40">
+            <button type="button" @click="toggleFilters()" :aria-expanded="filtersOpen" aria-controls="filter-panel"
+                    :class="filtersOpen ? 'bg-shelf-accent/20 text-shelf-accent2' : 'bg-shelf-card text-shelf-muted'"
+                    class="flex items-center gap-1.5 px-3 py-2 border border-shelf-border rounded-lg text-sm hover:text-shelf-text transition-colors">
+                {{ icon("filter", "size-4") }}
                 <span>{{ _('Filters') }}</span>
-                <span x-show="filterPills.length > 0" class="bg-shelf-accent text-white text-[10px] rounded-full w-4 h-4 flex items-center justify-center" x-text="filterPills.length"></span>
+                <span x-show="filterPills.length > 0" class="bg-shelf-accent text-white text-[11px] rounded-full w-4 h-4 flex items-center justify-center" x-text="filterPills.length"></span>
             </button>
-            <!-- Search always visible on mobile -->
-            <input type="search" name="q" data-testid="search-input" aria-label="{{ filter_label('q') }}" placeholder="{{ _('Search...') }}" value="{{ initial_query or '' }}"
-                   x-model="searchQuery"
-                   @input="followSearch()"
-                   hx-get="{{ base_path }}/api/search" hx-trigger="input delay:300ms" hx-target="#item-grid" hx-sync="#item-grid:replace"
-                   hx-include="{{ filter_includes('q') }}"
-                   class="bg-shelf-card border border-shelf-border rounded-lg px-3 py-2 text-sm text-shelf-text focus:ring-2 focus:ring-shelf-accent focus:border-transparent outline-hidden flex-1 min-w-0">
+
+            <!-- On a phone Type and Sort fold with the rest, so the covers start higher. -->
+            <div :class="filtersOpen ? 'flex' : 'hidden sm:flex'" class="w-full sm:w-auto min-w-0 max-w-full items-center gap-2">
+                <!-- Media Type Filter -->
+                <select id="type-filter" name="media_type_filter" aria-label="{{ filter_label('media_type_filter') }}" data-clears-filter="media_types_filter"
+                        hx-get="{{ base_path }}/api/search" hx-trigger="change" hx-target="#item-grid" hx-sync="#item-grid:replace"
+                        hx-include="{{ filter_includes('media_type_filter') }}"
+                        class="flex-1 sm:flex-initial min-w-32 max-w-full bg-shelf-card border border-shelf-border rounded-lg px-3 py-2 text-sm text-shelf-text focus:ring-2 focus:ring-shelf-accent outline-hidden">
+                    <option value="" {{ 'selected' if not f.media_type_filter else '' }}>{{ _('All Types') }} ({{ type_total }})</option>
+                    {% for key, label in media_types.items() %}
+                    {% set count = type_counts.get(key, 0) %}
+                    {% if count > 0 or f.media_type_filter == key %}
+                    <option value="{{ key }}" {{ 'selected' if f.media_type_filter == key else '' }}>{{ _(label) }} ({{ count }})</option>
+                    {% endif %}
+                    {% endfor %}
+                    {# A key that is no type any more stays selected. Never through _(): it is a query-string value. #}
+                    {% if f.media_type_filter and f.media_type_filter not in media_types %}
+                    <option value="{{ f.media_type_filter }}" selected>{{ f.media_type_filter }} (0)</option>
+                    {% endif %}
+                </select>
+
+                <!-- Sort -->
+                <select name="sort" aria-label="{{ filter_label('sort') }}"
+                        hx-get="{{ base_path }}/api/search" hx-trigger="change" hx-target="#item-grid" hx-sync="#item-grid:replace"
+                        hx-include="{{ filter_includes('sort') }}"
+                        class="flex-1 sm:flex-none min-w-32 bg-shelf-card border border-shelf-border rounded-lg px-3 py-2 text-sm text-shelf-text focus:ring-2 focus:ring-shelf-accent outline-hidden">
+                    {# The order of a search, so there is nothing to choose without one. browse.js moves to it and back. #}
+                    <option value="best" :disabled="!searchQuery" {{ 'selected' if f.sort == 'best' else '' }}>{{ _('Best Match') }}</option>
+                    <option value="newest" {{ 'selected' if f.sort == 'newest' or not f.sort else '' }}>{{ _('Most Recent') }}</option>
+                    <option value="oldest" {{ 'selected' if f.sort == 'oldest' else '' }}>{{ _('Oldest First') }}</option>
+                    <option value="title_asc" {{ 'selected' if f.sort == 'title_asc' else '' }}>{{ _('Title A–Z') }}</option>
+                    <option value="title_desc" {{ 'selected' if f.sort == 'title_desc' else '' }}>{{ _('Title Z–A') }}</option>
+                    {# Re-rendered out of band by every page-1 search (filter_counts_oob.html). #}
+                    <option id="sort-option-author" value="author" {{ 'selected' if f.sort == 'author' else '' }}>{{ _(browse_creator_label(f.media_type_filter)) }}</option>
+                    <option value="year_desc" {{ 'selected' if f.sort == 'year_desc' else '' }}>{{ _('Year (Newest)') }}</option>
+                    <option value="year_asc" {{ 'selected' if f.sort == 'year_asc' else '' }}>{{ _('Year (Oldest)') }}</option>
+                    <option value="rating" {{ 'selected' if f.sort == 'rating' else '' }}>{{ _('Your Rating') }}</option>
+                    <option value="series" {{ 'selected' if f.sort == 'series' else '' }}>{{ _('Series') }}</option>
+                </select>
+            </div>
         </div>
-        <div :class="filtersOpen ? 'flex' : 'hidden sm:flex'" class="min-w-0 max-w-full flex-wrap items-center gap-3">
-            <!-- Search (hidden on mobile since it's shown above) -->
-            <input type="search" name="q" data-testid="search-input" aria-label="{{ filter_label('q') }}" placeholder="{{ _('Search...') }}" value="{{ initial_query or '' }}"
-                   x-model="searchQuery"
-                   @input="followSearch()"
-                   hx-get="{{ base_path }}/api/search" hx-trigger="input delay:300ms" hx-target="#item-grid" hx-sync="#item-grid:replace"
-                   hx-include="{{ filter_includes('q') }}"
-                   class="hidden sm:block bg-shelf-card border border-shelf-border rounded-lg px-3 py-2 text-sm text-shelf-text focus:ring-2 focus:ring-shelf-accent focus:border-transparent outline-hidden w-48">
-
-            {% set f = initial_filters or {} %}
+        <div id="filter-panel" x-show="filtersOpen" x-cloak class="flex flex-wrap items-center gap-3 p-3 bg-shelf-card/50 border border-shelf-border rounded-lg">
             {% include "fragments/romm_platform_filter.html" %}
-            <!-- Media Type Filter -->
-            <select id="type-filter" name="media_type_filter" aria-label="{{ filter_label('media_type_filter') }}" data-clears-filter="media_types_filter"
-                    hx-get="{{ base_path }}/api/search" hx-trigger="change" hx-target="#item-grid" hx-sync="#item-grid:replace"
-                    hx-include="{{ filter_includes('media_type_filter') }}"
-                    class="min-w-0 max-w-full bg-shelf-card border border-shelf-border rounded-lg px-3 py-2 text-sm text-shelf-text focus:ring-2 focus:ring-shelf-accent outline-hidden">
-                <option value="" {{ 'selected' if not f.media_type_filter else '' }}>{{ _('All Types') }} ({{ type_total }})</option>
-                {% for key, label in media_types.items() %}
-                {% set count = type_counts.get(key, 0) %}
-                {% if count > 0 or f.media_type_filter == key %}
-                <option value="{{ key }}" {{ 'selected' if f.media_type_filter == key else '' }}>{{ _(label) }} ({{ count }})</option>
-                {% endif %}
-                {% endfor %}
-                {# A key that is no type any more stays selected. Never through _(): it is a query-string value. #}
-                {% if f.media_type_filter and f.media_type_filter not in media_types %}
-                <option value="{{ f.media_type_filter }}" selected>{{ f.media_type_filter }} (0)</option>
-                {% endif %}
-            </select>
-
             <!-- Multiple media types (an alternative to the single Type control) -->
             <details class="relative">
                 <summary class="cursor-pointer text-sm text-shelf-muted">{{ _('Select multiple types') }}</summary>
@@ -477,24 +491,6 @@
                 {% endif %}
             </select>
 
-            <!-- Sort -->
-            <select name="sort" aria-label="{{ filter_label('sort') }}"
-                    hx-get="{{ base_path }}/api/search" hx-trigger="change" hx-target="#item-grid" hx-sync="#item-grid:replace"
-                    hx-include="{{ filter_includes('sort') }}"
-                    class="bg-shelf-card border border-shelf-border rounded-lg px-3 py-2 text-sm text-shelf-text focus:ring-2 focus:ring-shelf-accent outline-hidden">
-                {# The order of a search, so there is nothing to choose without one. browse.js moves to it and back. #}
-                <option value="best" :disabled="!searchQuery" {{ 'selected' if f.sort == 'best' else '' }}>{{ _('Best Match') }}</option>
-                <option value="newest" {{ 'selected' if f.sort == 'newest' or not f.sort else '' }}>{{ _('Most Recent') }}</option>
-                <option value="oldest" {{ 'selected' if f.sort == 'oldest' else '' }}>{{ _('Oldest First') }}</option>
-                <option value="title_asc" {{ 'selected' if f.sort == 'title_asc' else '' }}>{{ _('Title A–Z') }}</option>
-                <option value="title_desc" {{ 'selected' if f.sort == 'title_desc' else '' }}>{{ _('Title Z–A') }}</option>
-                {# Re-rendered out of band by every page-1 search (filter_counts_oob.html). #}
-                <option id="sort-option-author" value="author" {{ 'selected' if f.sort == 'author' else '' }}>{{ _(browse_creator_label(f.media_type_filter)) }}</option>
-                <option value="year_desc" {{ 'selected' if f.sort == 'year_desc' else '' }}>{{ _('Year (Newest)') }}</option>
-                <option value="year_asc" {{ 'selected' if f.sort == 'year_asc' else '' }}>{{ _('Year (Oldest)') }}</option>
-                <option value="rating" {{ 'selected' if f.sort == 'rating' else '' }}>{{ _('Your Rating') }}</option>
-                <option value="series" {{ 'selected' if f.sort == 'series' else '' }}>{{ _('Series') }}</option>
-            </select>
         </div>
     </div>
 
@@ -517,7 +513,7 @@
         <template x-for="pill in filterPills" :key="pill.name">
             <span class="inline-flex items-center gap-1 min-w-0 max-w-full px-2.5 py-1 bg-shelf-accent/10 text-shelf-accent2 border border-shelf-accent/20 rounded-full text-xs">
                 <span x-text="pill.label" class="min-w-0 wrap-anywhere"></span>
-                <button @click="clearFilter(pill.name, $event)" :aria-label="pill.remove" :data-remove-filter="pill.name" class="shrink-0 hover:text-shelf-text ml-0.5">&times;</button>
+                <button @click="clearFilter(pill.name, $event)" :aria-label="pill.remove" :data-remove-filter="pill.name" class="shrink-0 hover:text-shelf-text ml-0.5">{{ icon("x", "size-3") }}</button>
             </span>
         </template>
         <button @click="clearAllFilters($event)" class="text-xs text-shelf-muted hover:text-shelf-error transition-colors ml-1">{{ _('Clear all') }}</button>

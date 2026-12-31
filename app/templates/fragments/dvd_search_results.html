@@ -30,7 +30,7 @@
         <button type="button"
                 hx-get="{{ base_path }}/api/dvds/tv/{{ movie.tmdb_id }}/seasons"
                 hx-target="#tv-seasons-{{ movie.tmdb_id }}" hx-swap="innerHTML"
-                class="px-3 py-1.5 bg-shelf-accent text-white rounded-lg text-xs font-medium hover:bg-shelf-accent2 transition-colors whitespace-nowrap">
+                class="px-3 py-2 bg-shelf-accent text-white rounded-lg text-xs hover:bg-shelf-accent2 transition-colors whitespace-nowrap">
             {{ _('Seasons') }}
         </button>
         {%- else %}
@@ -68,7 +68,7 @@
             {%- endif %}
             <input type="hidden" name="reading_status" class="reading-status-sync" value="">
             <button type="submit"
-                    class="px-3 py-1.5 bg-shelf-accent text-white rounded-lg text-xs font-medium hover:bg-shelf-accent2 transition-colors whitespace-nowrap">
+                    class="px-3 py-2 bg-shelf-accent text-white rounded-lg text-xs hover:bg-shelf-accent2 transition-colors whitespace-nowrap">
                 {{ _('Add') }}
             </button>
         </form>
@@ -113,7 +113,7 @@
         {%- endif %}
         <input type="hidden" name="reading_status" class="reading-status-sync" value="">
         <button type="submit"
-                class="px-3 py-1.5 bg-shelf-card border border-shelf-border text-shelf-text rounded-lg text-xs font-medium wrap-anywhere hover:border-shelf-accent transition-colors">
+                class="px-3 py-2 bg-shelf-card border border-shelf-border text-shelf-text rounded-lg text-xs wrap-anywhere hover:border-shelf-accent transition-colors">
             {{ _('File as "%(title)s" without details', title=fallback_title) }}
         </button>
     </form>
@@ -131,7 +131,7 @@
 <button type="button" data-manual-add
         data-manual-add-title="{{ query }}"
         data-manual-add-type="dvd"
-        class="mt-2 px-3 py-1.5 bg-shelf-card border border-shelf-border text-shelf-text rounded-lg text-xs font-medium hover:border-shelf-accent transition-colors">
+        class="mt-2 px-3 py-2 bg-shelf-card border border-shelf-border text-shelf-text rounded-lg text-xs hover:border-shelf-accent transition-colors">
     {{ _('Add it by hand') }}
 </button>
 {% endif %}

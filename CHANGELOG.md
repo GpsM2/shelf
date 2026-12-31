@@ -12,6 +12,46 @@ All notable changes to Shelf are documented here. The format follows
   `POST /api/v1/scan`, lend and return, so a companion app can keep your library. Tokens stay
   read-only unless you tick **Allow changes**, and existing tokens do not change.
   A token never reads or changes a private item.
+- A design system for people and AI tools that write Shelf's pages:
+  [docs/design-system.md](docs/design-system.md) says how icons, buttons, type and
+  space are used and why, with a checklist for a new page. A small test finds
+  hand-drawn icons and icon names that don't exist.
+
+### Changed
+
+- **Icons in the menus.** Every page has its own icon in the main menu, the
+  Explore and Tools menus and the account menu, where five entries used to share
+  one. **Go to page** is an icon on every screen. The tab row shows its icons on wide
+  screens only, so it still fits in every language.
+- **Edit and Delete are at the top of the item page.** They and **Add another
+  like this** are now icon buttons beside the title, so you no longer scroll past
+  the journal and lending to reach them. Point at an icon to see its name; screen
+  readers read it out.
+- **Browse shows its covers sooner.** Search, Type, Sort and one **Filters**
+  button share a line, and the other filters fold behind that button on every
+  screen, as they already did on a phone. The button counts the filters that are
+  on, and Browse remembers whether you left the panel open. Press `f` to toggle it.
+- **A calmer item page.** The status buttons have icons, section names are no
+  longer in capitals, and the help on related media shows where you link an item.
+- **Settings sections are a short list.** The five large tiles are now one line
+  each, with an icon; the description shows when you point at one.
+- **The barcode comes first on Scan.** Its field takes the whole width, with
+  **Scan** and **Scan with Camera** beside it, and every mode has an icon. The
+  settings for new items sit below, two in a row, so nothing is cut off. Shelf
+  Fill and Store Mode follow the same pattern.
+- **The other pages match.** Buttons on Home, Series, Trash, Labels, Audits,
+  Duplicates, Up next, location pages and others have icons, an empty list says
+  so in a card, table headings are no longer in capitals, and Music puts its
+  search fields side by side. In Trash on a phone the title sits beside its checkbox.
+- **Buttons come in three sizes.** The main button alone had 18 combinations of padding,
+  text size and weight. Now it is regular, small in a list or toolbar, and large beside a
+  barcode field.
+- **Small print is easier to read.** Badges on covers and in lists are 11 px instead
+  of 9 or 10. The trip list, the version page and the notices use the same buttons and
+  icons as the rest.
+- **No help button over the page on touch devices.** The round **?** button
+  explains keyboard shortcuts, so it now shows only with a mouse or trackpad.
+  **Keyboard Shortcuts** stays in the account menu.
 
 ## [0.180.0] - 2026-12-31
 

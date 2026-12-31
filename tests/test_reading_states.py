@@ -120,8 +120,8 @@ class TestSecondaryRow:
         assert ('aria-pressed="true"' in paused) == (status == "paused")
         assert ('aria-pressed="true"' in dnf) == (status == "dnf")
         assert 'aria-pressed="false"' in (dnf if status == "paused" else paused)
-        assert re.search(r'data-testid="status-paused"[^>]*>\s*Paused\s*</button>', html, re.S)
-        assert re.search(r'data-testid="status-dnf"[^>]*>\s*Did not finish\s*</button>', html, re.S)
+        assert re.search(r'data-testid="status-paused"[^>]*>\s*<svg[^>]*aria-hidden.*?</svg>\s*Paused\s*</button>', html, re.S)
+        assert re.search(r'data-testid="status-dnf"[^>]*>\s*<svg[^>]*aria-hidden.*?</svg>\s*Did not finish\s*</button>', html, re.S)
 
     @pytest.mark.parametrize("status", ["want_to_read", "read", ""])
     def test_absent_for_every_other_state(self, admin_client, item_id, status):

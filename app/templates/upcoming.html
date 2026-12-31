@@ -1,16 +1,17 @@
 {% extends "base.html" %}
+{% from "fragments/icon.html" import icon %}
 {% block title %}{{ _('Upcoming releases') }} — Shelf{% endblock %}
 {% block content %}
 {% set can_edit = user and user.role in ('admin', 'editor') %}
 <div class="mb-6">
-    {% if feature_on('series') %}<a href="{{ base_path }}/series" data-testid="upcoming-series-link" class="text-sm text-shelf-muted hover:text-shelf-text">&larr; {{ pgettext('page', 'Series') }}</a>{% endif %}
+    {% if feature_on('series') %}<a href="{{ base_path }}/series" data-testid="upcoming-series-link" class="inline-flex items-center gap-1.5 text-sm text-shelf-muted hover:text-shelf-text">{{ icon("arrow-left", "size-4") }}{{ pgettext('page', 'Series') }}</a>{% endif %}
     <h1 class="text-2xl font-bold mt-1">{{ _('Upcoming releases') }}</h1>
     <p class="text-sm text-shelf-muted mt-1">{{ _('Announced volumes in the series you watch, checked once a day.') }}</p>
 </div>
 
 {% if not releases %}
-<div class="text-center py-16 text-shelf-muted" data-testid="upcoming-empty">
-    <p class="text-lg mb-1">{{ _('No announcements found for your watched series.') }}</p>
+<div class="bg-shelf-card border border-shelf-border rounded-xl p-6 text-shelf-muted" data-testid="upcoming-empty">
+    <p class="text-shelf-text mb-1">{{ _('No announcements found for your watched series.') }}</p>
     <p class="text-sm">{{ _('That is not the same as nothing coming: Hardcover may not list a volume yet.') }}</p>
 </div>
 {% else %}
@@ -40,14 +41,14 @@
             {% if can_edit %}
             <div class="flex flex-wrap gap-2 mt-3">
                 <button type="button" @click="addToWishlist" :disabled="busy" data-testid="upcoming-row-wishlist"
-                        class="px-3 py-1.5 text-xs rounded-lg bg-shelf-accent/20 text-shelf-accent2 hover:bg-shelf-accent/30 disabled:opacity-50">{{ _('+ Wishlist') }}</button>
+                        class="px-3 py-2 text-xs rounded-lg bg-shelf-accent/20 text-shelf-accent2 hover:bg-shelf-accent/30 disabled:opacity-50">{{ _('+ Wishlist') }}</button>
                 <button type="button" hx-post="{{ base_path }}/api/upcoming/{{ r.id }}/dismiss" hx-target="closest li" hx-swap="outerHTML"
                         data-testid="upcoming-row-dismiss"
-                        class="px-3 py-1.5 text-xs rounded-lg border border-shelf-border text-shelf-muted hover:text-shelf-text">{{ _('Dismiss') }}</button>
+                        class="inline-flex items-center gap-1.5 px-3 py-2 text-xs rounded-lg border border-shelf-border text-shelf-muted hover:text-shelf-text">{{ icon("x", "size-4") }}{{ _('Dismiss') }}</button>
                 {% if feature_on('series') %}
                 <button type="button" hx-post="{{ base_path }}/api/series/{{ r.series_name|urlencode }}/watch" hx-vals='{"watch": "0"}' hx-swap="none"
                         data-testid="upcoming-row-stop"
-                         class="px-3 py-1.5 text-xs rounded-lg border border-shelf-border text-shelf-muted hover:text-shelf-text">{{ _('Stop watching %(name)s', name=r.series_name) }}</button>
+                         class="inline-flex items-center gap-1.5 px-3 py-2 text-xs rounded-lg border border-shelf-border text-shelf-muted hover:text-shelf-text">{{ icon("ban", "size-4") }}{{ _('Stop watching %(name)s', name=r.series_name) }}</button>
                 {% endif %}
             </div>
             {% endif %}
@@ -59,8 +60,8 @@
 
 {% if prev_url or next_url %}
 <div class="mt-6 flex items-center gap-2">
-    {% if prev_url %}<a href="{{ base_path }}{{ prev_url }}" data-testid="upcoming-prev" class="px-3 py-2 bg-shelf-hover text-shelf-text rounded-lg text-sm hover:bg-shelf-border transition-colors">&larr; {{ _('Previous') }}</a>{% endif %}
-    {% if next_url %}<a href="{{ base_path }}{{ next_url }}" data-testid="upcoming-next" class="px-3 py-2 bg-shelf-hover text-shelf-text rounded-lg text-sm hover:bg-shelf-border transition-colors">{{ _('Next') }} &rarr;</a>{% endif %}
+    {% if prev_url %}<a href="{{ base_path }}{{ prev_url }}" data-testid="upcoming-prev" class="inline-flex items-center gap-1.5 px-4 py-2 bg-shelf-hover text-shelf-text rounded-lg text-sm hover:bg-shelf-border transition-colors">{{ icon("arrow-left", "size-4") }}{{ _('Previous') }}</a>{% endif %}
+    {% if next_url %}<a href="{{ base_path }}{{ next_url }}" data-testid="upcoming-next" class="inline-flex items-center gap-1.5 px-4 py-2 bg-shelf-hover text-shelf-text rounded-lg text-sm hover:bg-shelf-border transition-colors">{{ _('Next') }}{{ icon("arrow-right", "size-4") }}</a>{% endif %}
 </div>
 {% endif %}
 

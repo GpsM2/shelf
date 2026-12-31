@@ -18,6 +18,8 @@
   --color-blue-400: var(--shelf-blue);
   --color-purple-400: var(--shelf-purple);
   --color-orange-400: var(--shelf-orange);
+  /* Hierarchy comes from size and color, so bold stays at semibold. */
+  --font-weight-bold: 600;
 }
 
 /* Each line has the light value, then the dark one, and one of the two is always

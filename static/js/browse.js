@@ -68,11 +68,7 @@ function browsePage() {
         columnsOpen: false,
         savedOpen: false,
         bulkOpen: false,
-        filtersOpen: false,
-        // Bound (x-model) to BOTH the mobile and desktop search inputs, which
-        // share name="q". Keeping them in lockstep is what stops hx-include
-        // from sending "q=typed&q=" — Starlette's QueryParams.get() returns the
-        // LAST duplicate, so an empty second input used to wipe the search.
+        filtersOpen: localStorage.getItem('shelf-filters-open') === '1',
         searchQuery: '',
         searching: false,
         // Clear all was pressed and no sort picked since. updateUrl() stores it
@@ -372,7 +368,7 @@ function browsePage() {
                 this.setView(this.viewMode === 'grid' ? 'list' : 'grid');
                 e.preventDefault();
             } else if (e.key === 'f') {
-                this.filtersOpen = !this.filtersOpen;
+                this.toggleFilters();
                 e.preventDefault();
             } else if (e.key === 'x') {
                 this.clearAllFilters();
@@ -672,6 +668,11 @@ function browsePage() {
             // response's OOB swaps still refresh the filter-count dropdowns.
             this.runSearch(applied);
             return true;
+        },
+
+        toggleFilters() {
+            this.filtersOpen = !this.filtersOpen;
+            localStorage.setItem('shelf-filters-open', this.filtersOpen ? '1' : '0');
         },
 
         setView(mode) {

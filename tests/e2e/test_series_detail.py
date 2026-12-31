@@ -1028,7 +1028,7 @@ def test_a_list_cut_at_the_limit_says_so(server_factory, browser):
         page.goto(f"{base}/series/{quote(name)}")
         expect(page.get_by_test_id("series-missing-row")).to_have_count(0)
         expect(page.get_by_test_id("series-list-cut")).to_be_visible(visible=not whole)
-        expect(page.get_by_text("you have them all!")).to_be_visible(visible=whole)
+        expect(page.get_by_text("you have them all")).to_be_visible(visible=whole)
         expect(page.get_by_test_id("series-complete-badge")).to_be_visible(visible=whole)
         expect(page.get_by_test_id("series-missing-badge")).to_be_hidden()
     # Nor on the Series list, in the badge and in the filter.

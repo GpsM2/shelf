@@ -41,7 +41,7 @@
                         <span x-text="retryPct"></span>
                     </div>
                     <div class="w-full bg-shelf-bg rounded-full h-2">
-                        <div class="bg-shelf-accent rounded-full h-2 transition-all duration-200" :style="'width:' + (retryTotal ? (retryCurrent/retryTotal*100) : 0) + '%'"></div>
+                        <div class="bg-shelf-accent rounded-full h-2 transition-[width] duration-200" :style="'width:' + (retryTotal ? (retryCurrent/retryTotal*100) : 0) + '%'"></div>
                     </div>
                     <p x-show="retryLastTitle" class="text-xs text-shelf-muted mt-1 truncate" x-text="retryLastTitle"></p>
                 </div>
@@ -118,7 +118,7 @@
                         <span x-text="synPct"></span>
                     </div>
                     <div class="w-full bg-shelf-bg rounded-full h-2">
-                        <div class="bg-shelf-accent rounded-full h-2 transition-all duration-200" :style="'width:' + (synTotal ? (synCurrent/synTotal*100) : 0) + '%'"></div>
+                        <div class="bg-shelf-accent rounded-full h-2 transition-[width] duration-200" :style="'width:' + (synTotal ? (synCurrent/synTotal*100) : 0) + '%'"></div>
                     </div>
                     <p x-show="synLastTitle" class="text-xs text-shelf-muted mt-1 truncate" x-text="synLastTitle"></p>
                 </div>
@@ -338,13 +338,13 @@
         <div class="space-y-2 mb-4">
             {% for sl in share_links %}
             <div class="flex items-center gap-2 bg-shelf-bg rounded-lg px-4 py-2 flex-wrap" data-testid="share-link-row">
-                <span class="px-1.5 py-0.5 rounded-sm text-[10px] font-medium {% if sl.scope == 'wishlist' %}dark bg-shelf-warning/90 text-black{% else %}bg-shelf-accent/90 text-white{% endif %} uppercase">{{ _('Wishlist') if sl.scope == 'wishlist' else _('Collection') }}</span>
+                <span class="px-1.5 py-0.5 rounded-sm text-[11px] font-medium {% if sl.scope == 'wishlist' %}dark bg-shelf-warning/90 text-black{% else %}bg-shelf-accent/90 text-white{% endif %}">{{ _('Wishlist') if sl.scope == 'wishlist' else _('Collection') }}</span>
                 <span class="text-sm">{{ sl.label or _('Untitled link') }}</span>
                 {% if sl.creator_name %}
                 <span class="text-xs text-shelf-muted wrap-anywhere" data-testid="share-link-creator">{{ _('by %(name)s', name=sl.creator_name) }}</span>
                 {% endif %}
                 {% if sl.expired %}
-                <span class="px-1.5 py-0.5 rounded-sm text-[10px] font-medium bg-shelf-error/20 text-shelf-error uppercase" data-testid="share-link-expired">{{ _('Expired') }}</span>
+                <span class="px-1.5 py-0.5 rounded-sm text-[11px] font-medium bg-shelf-error/20 text-shelf-error" data-testid="share-link-expired">{{ _('Expired') }}</span>
                 {% elif sl.expires_at %}
                 <span class="text-xs text-shelf-muted" data-testid="share-link-expiry">{{ _('Expires %(date)s', date=sl.expires_at[:16] ~ ' UTC') }}</span>
                 {% endif %}
@@ -353,14 +353,14 @@
                 <div class="ml-auto flex items-center gap-2">
                     <button type="button" data-token="{{ sl.token }}"
                             @click="copyLink('{{ sl.token }}', {{ sl.id }})"
-                            class="px-2 py-1 bg-shelf-hover text-shelf-text rounded-sm text-xs hover:bg-shelf-border transition-colors">
+                            class="px-3 py-2 bg-shelf-hover text-shelf-text rounded-lg text-xs hover:bg-shelf-border transition-colors">
                         <span x-show="copied !== {{ sl.id }}">{{ _('Copy link') }}</span>
-                        <span x-show="copied === {{ sl.id }}" style="display:none" class="text-shelf-success">{{ _('Copied!') }}</span>
+                        <span x-show="copied === {{ sl.id }}" style="display:none" class="text-shelf-success">{{ _('Copied') }}</span>
                     </button>
                     <a href="{{ base_path }}/share/{{ sl.token }}" target="_blank" rel="noopener"
-                       class="px-2 py-1 bg-shelf-hover text-shelf-text rounded-sm text-xs hover:bg-shelf-border transition-colors">{{ _('Open') }}</a>
+                       class="px-3 py-2 bg-shelf-hover text-shelf-text rounded-lg text-xs hover:bg-shelf-border transition-colors">{{ _('Open') }}</a>
                     <form action="{{ base_path }}/api/share/{{ sl.id }}/delete" method="post" class="inline" data-testid="share-revoke">
-                        <button type="submit" aria-label="{{ _('Revoke') }}: {{ sl.label or _('Untitled link') }}" class="px-2 py-1 bg-shelf-error/20 text-shelf-error rounded-sm text-xs hover:bg-shelf-error/30 transition-colors">{{ _('Revoke') }}</button>
+                        <button type="submit" aria-label="{{ _('Revoke') }}: {{ sl.label or _('Untitled link') }}" class="px-3 py-2 bg-shelf-error/20 text-shelf-error rounded-lg text-xs hover:bg-shelf-error/30 transition-colors">{{ _('Revoke') }}</button>
                     </form>
                 </div>
                 {% endif %}
@@ -500,7 +500,7 @@
                     {{ set_aside_list("plan.summary", _("Items not imported:"), "archive-plan-set-aside") }}
 
                     <div class="space-y-2 border-t border-shelf-border pt-3">
-                        <p class="text-xs uppercase tracking-wide text-shelf-muted">{{ _('Include') }}</p>
+                        <p class="text-sm font-medium text-shelf-muted">{{ _('Include') }}</p>
                         <label class="flex items-center gap-2 text-shelf-text" x-show="showCreatesCheckbox()">
                             <input type="checkbox" x-model="selCreates" class="rounded-sm border-shelf-border bg-shelf-bg">
                             <span x-text="createsLabel()"></span>

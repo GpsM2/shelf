@@ -11,12 +11,12 @@
           hx-sync="#related-media-actions:drop" hx-target="#related-media-panel" hx-swap="outerHTML"
           class="flex items-center gap-1 shrink-0">
         <input type="hidden" name="other_item_id" value="{{ candidate.id }}">
-        <select name="link_type" aria-label="{{ _('Type') }}" class="bg-shelf-card border border-shelf-border rounded-sm px-2 py-1 text-xs text-shelf-text">
+        <select name="link_type" aria-label="{{ _('Type') }}" class="bg-shelf-card border border-shelf-border rounded-sm px-2 py-1.5 text-xs text-shelf-text">
             <option value="format">{{ _('Format') }}</option>
             <option value="related" selected>{{ _('Related') }}</option>
             <option value="adaptation">{{ _('Adaptation') }}</option>
         </select>
-        <button type="submit" class="px-2 py-1 bg-shelf-accent text-white rounded-sm text-xs">{{ _('Link') }}</button>
+        <button type="submit" class="px-3 py-2 bg-shelf-accent text-white rounded-lg text-xs">{{ _('Link') }}</button>
     </form>
 </div>
 {% endfor %}

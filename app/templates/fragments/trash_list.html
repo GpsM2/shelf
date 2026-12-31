@@ -1,3 +1,4 @@
+{% from "fragments/icon.html" import icon -%}
 {# The Trash list. Every T2/T3 action route renders THIS fragment as its
    whole response (app/routers/trash.py `_render_list`), and this div is the
    complete `#trash-list` wrapper — not just its contents (rev 1 R1). Every
@@ -24,8 +25,8 @@
                 hx-post="{{ base_path }}/api/trash/empty-expired"
                 hx-target="#trash-list" hx-swap="outerHTML" data-keep-signed-out="nothing-typed"
                 hx-confirm="{{ _('Delete %(n)s expired items and copies permanently?', n=expired_count) }}"
-                class="px-3 py-1.5 bg-shelf-error/20 text-shelf-error rounded-lg text-xs hover:bg-shelf-error/30 transition-colors">
-            {{ _('Empty expired (%(n)s)', n=expired_count) }}
+                class="inline-flex items-center gap-1.5 px-3 py-2 bg-shelf-error/20 text-shelf-error rounded-lg text-xs hover:bg-shelf-error/30 transition-colors">
+            {{ icon("trash", "size-4") }}{{ _('Empty expired (%(n)s)', n=expired_count) }}
         </button>
         {% endif %}
     </div>
@@ -58,25 +59,25 @@
     <div x-data="trashSelection" data-testid="trash-selection">
     <div class="flex flex-wrap items-center gap-2 mb-3" data-testid="trash-select-bar">
         <button type="button" data-testid="trash-select-all" @click="selectAll"
-                class="px-3 py-1.5 bg-shelf-hover text-shelf-text rounded-lg text-xs hover:bg-shelf-border transition-colors">
-            {{ _('Select all') }}
+                class="inline-flex items-center gap-1.5 px-3 py-2 bg-shelf-hover text-shelf-text rounded-lg text-xs hover:bg-shelf-border transition-colors">
+            {{ icon("check-circle", "size-4") }}{{ _('Select all') }}
         </button>
         <button type="button" data-testid="trash-select-clear" @click="clear"
-                class="px-3 py-1.5 bg-shelf-hover text-shelf-text rounded-lg text-xs hover:bg-shelf-border transition-colors">
-            {{ _('Clear') }}
+                class="inline-flex items-center gap-1.5 px-3 py-2 bg-shelf-hover text-shelf-text rounded-lg text-xs hover:bg-shelf-border transition-colors">
+            {{ icon("x", "size-4") }}{{ _('Deselect all') }}
         </button>
         <button type="button" data-testid="trash-restore-selected"
                 hx-post="{{ base_path }}/api/trash/items/restore"
                 hx-include="#trash-items input[name='item_id']"
                 hx-target="#trash-list" hx-swap="outerHTML" data-keep-signed-out="nothing-typed"
                 :disabled="count === 0"
-                class="px-3 py-1.5 bg-shelf-accent/20 text-shelf-accent2 rounded-lg text-xs hover:bg-shelf-accent/30 transition-colors disabled:opacity-50 disabled:cursor-not-allowed">
-            {{ _('Restore selected') }} (<span x-text="count" data-testid="trash-selected-count">0</span>)
+                class="inline-flex items-center gap-1.5 px-3 py-2 bg-shelf-accent/20 text-shelf-accent2 rounded-lg text-xs hover:bg-shelf-accent/30 transition-colors disabled:opacity-50 disabled:cursor-not-allowed">
+            {{ icon("return", "size-4") }}<span>{{ _('Restore selected') }} (<span x-text="count" data-testid="trash-selected-count">0</span>)</span>
         </button>
     </div>
     <div class="space-y-2 mb-6" id="trash-items" data-testid="trash-items">
         {% for row in items %}
-        <div class="flex flex-wrap items-center gap-3 bg-shelf-bg rounded-lg px-4 py-3" data-testid="trash-item-row-{{ row.id }}" data-focus-spot>
+        <div class="flex flex-wrap items-center gap-3 bg-shelf-card border border-shelf-border rounded-lg px-4 py-3" data-testid="trash-item-row-{{ row.id }}" data-focus-spot>
             <input type="checkbox" name="item_id" value="{{ row.id }}" data-testid="trash-select-item-{{ row.id }}"
                    @change="recount" aria-label="{{ _('Select %(title)s', title=row.title) }}"
                    class="shrink-0 w-6 h-6 sm:w-4 sm:h-4 accent-shelf-accent">
@@ -85,38 +86,38 @@
                 <img src="{{ base_path }}/{{ row.cover_path }}" alt="" class="w-full h-full object-cover rounded-sm" data-cover-shape="{{ cover_shape(row.media_type) }}">
                 {% else %}
                 <div class="w-full h-full bg-shelf-hover rounded-sm flex items-center justify-center">
-                    <svg class="w-4 h-4 text-shelf-muted" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/></svg>
+                    <span class="text-shelf-muted">{{ icon("book", "size-4") }}</span>
                 </div>
                 {% endif %}
             </div>
-            <div class="min-w-0 basis-full sm:flex-1">
+            <div class="min-w-0 flex-1">
                 <div class="flex items-center gap-2 flex-wrap">
                     <span class="text-shelf-text text-sm font-medium truncate">{{ row.title }}</span>
                     {% if row.has_open_loan and feature_on('lending') %}
                     <span data-testid="trash-loaned-{{ row.id }}"
-                          class="px-1.5 py-0.5 rounded-sm text-[10px] font-medium bg-orange-700 text-white shrink-0">{{ _('Loaned') }}</span>
+                          class="px-1.5 py-0.5 rounded-sm text-[11px] font-medium bg-orange-700 text-white shrink-0">{{ _('Loaned') }}</span>
                     {% endif %}
                     {% if row.expired %}
                     <span data-testid="trash-expired-{{ row.id }}"
-                          class="px-1.5 py-0.5 rounded-sm text-[10px] font-medium bg-shelf-error/20 text-shelf-error shrink-0">{{ _('Expired') }}</span>
+                          class="px-1.5 py-0.5 rounded-sm text-[11px] font-medium bg-shelf-error/20 text-shelf-error shrink-0">{{ _('Expired') }}</span>
                     {% endif %}
                 </div>
                 <p class="text-xs text-shelf-muted mt-0.5">{{ _('Deleted %(date)s', date=row.deleted_at[:10]) }}</p>
             </div>
-            <div class="flex items-center gap-2 shrink-0">
+            <div class="flex items-center gap-2 shrink-0 basis-full sm:basis-auto">
                 <button type="button" id="trash-restore-item-{{ row.id }}" data-testid="trash-restore-item-{{ row.id }}" aria-label="{{ _('Restore') }}: {{ row.title }}"
                         hx-post="{{ base_path }}/api/trash/items/{{ row.id }}/restore"
                         hx-target="#trash-list" hx-swap="outerHTML" data-keep-signed-out="nothing-typed"
-                        class="px-3 py-1.5 bg-shelf-accent/20 text-shelf-accent2 rounded-lg text-xs hover:bg-shelf-accent/30 transition-colors">
-                    {{ _('Restore') }}
+                        class="inline-flex items-center gap-1.5 px-3 py-2 bg-shelf-accent/20 text-shelf-accent2 rounded-lg text-xs hover:bg-shelf-accent/30 transition-colors">
+                    {{ icon("return", "size-4") }}{{ _('Restore') }}
                 </button>
                 {% if user and user.role == 'admin' %}
                 <button type="button" data-testid="trash-delete-item-{{ row.id }}" aria-label="{{ _('Delete permanently') }}: {{ row.title }}"
                         hx-delete="{{ base_path }}/api/trash/items/{{ row.id }}"
                         hx-target="#trash-list" hx-swap="outerHTML" data-keep-signed-out="nothing-typed"
                         hx-confirm="{{ _("Delete '%(title)s' permanently? This cannot be undone.", title=row.title) }}"
-                        class="px-3 py-1.5 bg-shelf-error/20 text-shelf-error rounded-lg text-xs hover:bg-shelf-error/30 transition-colors">
-                    {{ _('Delete permanently') }}
+                        class="inline-flex items-center gap-1.5 px-3 py-2 bg-shelf-error/20 text-shelf-error rounded-lg text-xs hover:bg-shelf-error/30 transition-colors">
+                    {{ icon("trash", "size-4") }}{{ _('Delete permanently') }}
                 </button>
                 {% endif %}
             </div>
@@ -129,7 +130,7 @@
     {% if copy_groups %}
     <div class="space-y-4" data-testid="trash-copy-groups">
         {% for group in copy_groups %}
-        <div class="bg-shelf-bg rounded-lg px-4 py-3" data-testid="trash-copy-group-{{ group.item_id }}">
+        <div class="bg-shelf-card border border-shelf-border rounded-lg px-4 py-3" data-testid="trash-copy-group-{{ group.item_id }}">
             <h3 class="text-sm font-medium mb-2">
                 {% if group.item_live %}
                 <a href="{{ base_path }}/item/{{ group.item_id }}" data-testid="trash-copy-group-link-{{ group.item_id }}"
@@ -146,7 +147,7 @@
                             <span>{{ _('Copy #%(n)s', n=copy.copy_number) }}</span>
                             {% if copy.expired %}
                             <span data-testid="trash-expired-copy-{{ copy.id }}"
-                                  class="px-1.5 py-0.5 rounded-sm text-[10px] font-medium bg-shelf-error/20 text-shelf-error">{{ _('Expired') }}</span>
+                                  class="px-1.5 py-0.5 rounded-sm text-[11px] font-medium bg-shelf-error/20 text-shelf-error">{{ _('Expired') }}</span>
                             {% endif %}
                         </p>
                         <p class="text-xs text-shelf-muted mt-0.5">{{ copy.location_name or _('No location') }} · {{ _('Deleted %(date)s', date=copy.deleted_at[:10]) }}</p>
@@ -155,16 +156,16 @@
                         <button type="button" id="trash-restore-copy-{{ copy.id }}" data-testid="trash-restore-copy-{{ copy.id }}" aria-label="{{ _('Restore') }}: {{ group.item_title }}, {{ _('Copy #%(n)s', n=copy.copy_number) }}"
                                 hx-post="{{ base_path }}/api/trash/copies/{{ copy.id }}/restore"
                                 hx-target="#trash-list" hx-swap="outerHTML" data-keep-signed-out="nothing-typed"
-                                class="px-3 py-1.5 bg-shelf-accent/20 text-shelf-accent2 rounded-lg text-xs hover:bg-shelf-accent/30 transition-colors">
-                            {{ _('Restore') }}
+                                class="inline-flex items-center gap-1.5 px-3 py-2 bg-shelf-accent/20 text-shelf-accent2 rounded-lg text-xs hover:bg-shelf-accent/30 transition-colors">
+                            {{ icon("return", "size-4") }}{{ _('Restore') }}
                         </button>
                         {% if user and user.role == 'admin' %}
                         <button type="button" data-testid="trash-delete-copy-{{ copy.id }}" aria-label="{{ _('Delete permanently') }}: {{ group.item_title }}, {{ _('Copy #%(n)s', n=copy.copy_number) }}"
                                 hx-delete="{{ base_path }}/api/trash/copies/{{ copy.id }}"
                                 hx-target="#trash-list" hx-swap="outerHTML" data-keep-signed-out="nothing-typed"
                                 hx-confirm="{{ _("Delete copy #%(number)s of '%(title)s' permanently? This cannot be undone.", number=copy.copy_number, title=group.item_title) }}"
-                                class="px-3 py-1.5 bg-shelf-error/20 text-shelf-error rounded-lg text-xs hover:bg-shelf-error/30 transition-colors">
-                            {{ _('Delete permanently') }}
+                                class="inline-flex items-center gap-1.5 px-3 py-2 bg-shelf-error/20 text-shelf-error rounded-lg text-xs hover:bg-shelf-error/30 transition-colors">
+                            {{ icon("trash", "size-4") }}{{ _('Delete permanently') }}
                         </button>
                         {% endif %}
                     </div>
@@ -177,7 +178,7 @@
     {% endif %}
 
     {% if not items and not copy_groups %}
-    <div data-testid="trash-empty" class="text-shelf-muted text-sm py-8 text-center">
+    <div data-testid="trash-empty" class="bg-shelf-card border border-shelf-border rounded-xl p-6 text-sm text-shelf-muted">
         {% if expired_only %}
         {{ _('Nothing in Trash has passed the retention window yet.') }}
         {% else %}

@@ -347,7 +347,7 @@ _MAIN_ONE_RESULT = (
     '            <input type="hidden" name="tags" class="tags-sync" value="">\n'
     '            <input type="hidden" name="reading_status" class="reading-status-sync" value="">\n'
     '            <button type="submit"\n'
-    '                    class="px-3 py-1.5 bg-shelf-accent text-white rounded-lg text-xs font-medium hover:bg-shelf-accent2 transition-colors whitespace-nowrap">\n'
+    '                    class="px-3 py-2 bg-shelf-accent text-white rounded-lg text-xs hover:bg-shelf-accent2 transition-colors whitespace-nowrap">\n'
     '                Add\n'
     '            </button>\n'
     '        </form>\n'

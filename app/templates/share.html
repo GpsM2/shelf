@@ -1,3 +1,4 @@
+{% from "fragments/icon.html" import icon -%}
 <!DOCTYPE html>
 <html lang="{{ current_locale()|replace('_', '-') }}" class="{{ (user or {}).theme or 'auto' }}">
 <head>
@@ -10,9 +11,9 @@
 {% macro pager() %}
 {% if pages > 1 %}
 <nav aria-label="{{ _('Pages') }}" data-testid="share-pager" class="flex flex-wrap items-center justify-between gap-3 my-4">
-    <span>{% if prev_url %}<a href="{{ base_path }}{{ prev_url }}" data-testid="share-pager-prev" class="px-3 py-2 bg-shelf-hover text-shelf-text rounded-lg text-sm hover:bg-shelf-border transition-colors">&larr; {{ _('Previous') }}</a>{% endif %}</span>
+    <span>{% if prev_url %}<a href="{{ base_path }}{{ prev_url }}" data-testid="share-pager-prev" class="inline-flex items-center gap-1.5 px-4 py-2 bg-shelf-hover text-shelf-text rounded-lg text-sm hover:bg-shelf-border transition-colors">{{ icon("arrow-left", "size-4") }}{{ _('Previous') }}</a>{% endif %}</span>
     <span data-testid="share-pager-status" class="text-sm text-shelf-muted">{{ _('Page %(page)s of %(pages)s', page=page, pages=pages) }}</span>
-    <span>{% if next_url %}<a href="{{ base_path }}{{ next_url }}" data-testid="share-pager-next" class="px-3 py-2 bg-shelf-hover text-shelf-text rounded-lg text-sm hover:bg-shelf-border transition-colors">{{ _('Next') }} &rarr;</a>{% endif %}</span>
+    <span>{% if next_url %}<a href="{{ base_path }}{{ next_url }}" data-testid="share-pager-next" class="inline-flex items-center gap-1.5 px-4 py-2 bg-shelf-hover text-shelf-text rounded-lg text-sm hover:bg-shelf-border transition-colors">{{ _('Next') }}{{ icon("arrow-right", "size-4") }}</a>{% endif %}</span>
 </nav>
 {% endif %}
 {% endmacro %}

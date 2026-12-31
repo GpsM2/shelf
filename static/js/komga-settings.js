@@ -90,7 +90,7 @@
                 name.textContent = row.name;
 
                 const select = document.createElement('select');
-                select.className = 'bg-shelf-card border border-shelf-border rounded-lg px-2 py-1 text-xs text-shelf-text';
+                select.className = 'bg-shelf-card border border-shelf-border rounded-lg px-2 py-1.5 text-xs text-shelf-text';
                 select.dataset.role = 'kind';
                 select.setAttribute('aria-label', t('Kind') + ': ' + row.name);
                 ['comic', 'manga'].forEach(function (kind) {

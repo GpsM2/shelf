@@ -1,40 +1,41 @@
-<aside class="flex flex-wrap w-full lg:w-64 shrink-0 gap-2 self-start content-start"
+{% from "fragments/icon.html" import icon %}
+<aside class="flex flex-wrap lg:flex-col w-full lg:w-56 shrink-0 gap-1 self-start"
        aria-label="{{ _('Settings sections') }}" data-testid="settings-section-nav">
-    <button type="button" @click="setTab('library')" data-testid="tab-library" :aria-pressed="tab === 'library'"
-            :class="tab === 'library' ? 'bg-shelf-hover text-shelf-strong border-shelf-accent/40' : 'bg-shelf-card text-shelf-muted border-shelf-border hover:text-shelf-strong hover:bg-shelf-hover'"
-            class="w-32 lg:w-64 min-h-24 shrink-0 text-left border rounded-xl p-4 transition-colors">
-        <span class="block text-sm font-semibold">{{ _('Library') }}</span>
-        <span class="hidden lg:flex text-xs mt-1">{{ _('Display, navigation, locations and lending.') }}</span>
+    <button type="button" @click="setTab('library')" data-testid="tab-library"
+            :aria-pressed="tab === 'library'"
+            :class="tab === 'library' ? 'bg-shelf-hover text-shelf-strong' : 'text-shelf-muted hover:text-shelf-strong hover:bg-shelf-hover'"
+            class="flex items-center gap-2.5 min-h-10 lg:min-h-9 px-3 rounded-lg text-sm font-medium transition-colors" title="{{ _('Display, navigation, locations and lending.') }}">
+        {{ icon("books", "size-4") }}<span>{{ _('Library') }}</span>
     </button>
     {# A tab shows when it holds a visible card (D11). Integrations holds one
        for an owner only while Hardcover import/export or the valuation run
        controls are switched on. Library and Data hold a card for both. #}
     {% if user.is_server_admin or (user.role in ('admin', 'editor') and feature_on('hardcover')) or (user.role == 'admin' and feature_on('valuation')) %}
-    <button type="button" @click="setTab('integrations')" data-testid="tab-integrations" :aria-pressed="tab === 'integrations'"
-            :class="tab === 'integrations' ? 'bg-shelf-hover text-shelf-strong border-shelf-accent/40' : 'bg-shelf-card text-shelf-muted border-shelf-border hover:text-shelf-strong hover:bg-shelf-hover'"
-            class="w-32 lg:w-64 min-h-24 shrink-0 text-left border rounded-xl p-4 transition-colors">
-        <span class="block text-sm font-semibold">{{ _('Integrations') }}</span>
-        <span class="hidden lg:flex text-xs mt-1">{{ _('Connected services, sync and external providers.') }}</span>
+    <button type="button" @click="setTab('integrations')" data-testid="tab-integrations"
+            :aria-pressed="tab === 'integrations'"
+            :class="tab === 'integrations' ? 'bg-shelf-hover text-shelf-strong' : 'text-shelf-muted hover:text-shelf-strong hover:bg-shelf-hover'"
+            class="flex items-center gap-2.5 min-h-10 lg:min-h-9 px-3 rounded-lg text-sm font-medium transition-colors" title="{{ _('Connected services, sync and external providers.') }}">
+        {{ icon("puzzle", "size-4") }}<span>{{ _('Integrations') }}</span>
     </button>
     {% endif %}
-    <button type="button" @click="setTab('data')" data-testid="tab-data" :aria-pressed="tab === 'data'"
-            :class="tab === 'data' ? 'bg-shelf-hover text-shelf-strong border-shelf-accent/40' : 'bg-shelf-card text-shelf-muted border-shelf-border hover:text-shelf-strong hover:bg-shelf-hover'"
-            class="w-32 lg:w-64 min-h-24 shrink-0 text-left border rounded-xl p-4 transition-colors">
-        <span class="block text-sm font-semibold">{{ _('Data') }}</span>
-        <span class="hidden lg:flex text-xs mt-1">{{ _('Import, export, backups and maintenance.') }}</span>
+    <button type="button" @click="setTab('data')" data-testid="tab-data"
+            :aria-pressed="tab === 'data'"
+            :class="tab === 'data' ? 'bg-shelf-hover text-shelf-strong' : 'text-shelf-muted hover:text-shelf-strong hover:bg-shelf-hover'"
+            class="flex items-center gap-2.5 min-h-10 lg:min-h-9 px-3 rounded-lg text-sm font-medium transition-colors" title="{{ _('Import, export, backups and maintenance.') }}">
+        {{ icon("database", "size-4") }}<span>{{ _('Data') }}</span>
     </button>
     {% if user.is_server_admin %}
-    <button type="button" @click="setTab('users')" data-testid="tab-users" :aria-pressed="tab === 'users'"
-            :class="tab === 'users' ? 'bg-shelf-hover text-shelf-strong border-shelf-accent/40' : 'bg-shelf-card text-shelf-muted border-shelf-border hover:text-shelf-strong hover:bg-shelf-hover'"
-            class="w-32 lg:w-64 min-h-24 shrink-0 text-left border rounded-xl p-4 transition-colors">
-        <span class="block text-sm font-semibold">{{ _('Users') }}</span>
-        <span class="hidden lg:flex text-xs mt-1">{{ _('Accounts, roles and access.') }}</span>
+    <button type="button" @click="setTab('users')" data-testid="tab-users"
+            :aria-pressed="tab === 'users'"
+            :class="tab === 'users' ? 'bg-shelf-hover text-shelf-strong' : 'text-shelf-muted hover:text-shelf-strong hover:bg-shelf-hover'"
+            class="flex items-center gap-2.5 min-h-10 lg:min-h-9 px-3 rounded-lg text-sm font-medium transition-colors" title="{{ _('Accounts, roles and access.') }}">
+        {{ icon("users", "size-4") }}<span>{{ _('Users') }}</span>
     </button>
-    <button type="button" @click="setTab('features')" data-testid="tab-features" :aria-pressed="tab === 'features'"
-            :class="tab === 'features' ? 'bg-shelf-hover text-shelf-strong border-shelf-accent/40' : 'bg-shelf-card text-shelf-muted border-shelf-border hover:text-shelf-strong hover:bg-shelf-hover'"
-            class="w-32 lg:w-64 min-h-24 shrink-0 text-left border rounded-xl p-4 transition-colors">
-        <span class="block text-sm font-semibold">{{ _('Features') }}</span>
-        <span class="hidden lg:flex text-xs mt-1">{{ _('Turn optional parts of Shelf on or off.') }}</span>
+    <button type="button" @click="setTab('features')" data-testid="tab-features"
+            :aria-pressed="tab === 'features'"
+            :class="tab === 'features' ? 'bg-shelf-hover text-shelf-strong' : 'text-shelf-muted hover:text-shelf-strong hover:bg-shelf-hover'"
+            class="flex items-center gap-2.5 min-h-10 lg:min-h-9 px-3 rounded-lg text-sm font-medium transition-colors" title="{{ _('Turn optional parts of Shelf on or off.') }}">
+        {{ icon("adjust", "size-4") }}<span>{{ _('Features') }}</span>
     </button>
     {% endif %}
 </aside>

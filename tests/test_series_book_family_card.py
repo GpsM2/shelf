@@ -57,7 +57,7 @@ def test_watched_game_series_keeps_its_toggle(editor_client, db):
     db.commit()
     halo = _cards(editor_client.get("/series").text)["Halo"]
     assert _has(halo, "watch-series")
-    assert ">Watching</button>" in halo
+    assert ">Watching</span></button>" in halo
     assert not _has(halo, "check-series")
 
 

@@ -81,7 +81,9 @@ per-browser, it will not follow you back to the desktop.
 
 ## Filters
 
-Filter chips along the top, all combinable:
+Search, **Type** and the sort order are on the page; on a phone, only the
+search is. **Filters** opens the rest, and the number on it says how many filters are on. Browse remembers
+in this browser whether you left the panel open. All of them combine:
 
 | Filter | Values |
 |---|---|

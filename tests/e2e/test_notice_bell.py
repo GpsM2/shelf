@@ -303,10 +303,9 @@ def test_the_header_fits(visit, locale, lang):
         assert pg.evaluate("document.documentElement.scrollWidth <= innerWidth"), (width, "the page scrolls sideways")
         for part in (_panel(pg), _notices(pg).first, _notices(pg).last):
             assert _inside(_box(part), window), (width, _box(part))
-        # The words are there from 1280 px on, and in the name at every width.
-        assert (launcher.locator("span").evaluate("e => e.offsetWidth") > 1) is (width >= 1280), width
         pg.keyboard.press("Escape")
         expect(_panel(pg)).to_be_hidden()
+    # An icon at every width, so the words are in its name.
     expect(launcher).to_have_accessible_name({"en": "Go to page", "de": "Zur Seite springen"}[lang])
     assert_page_quiet(pg)
 

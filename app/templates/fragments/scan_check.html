@@ -56,7 +56,7 @@
         <input type="hidden" name="ticket" value="{{ ticket }}">
         <button type="submit" data-testid="scan-check-add"
                 aria-label="{% if wishlist %}{{ _('Add to wishlist: %(title)s', title=shown.title) }}{% else %}{{ _('Add: %(title)s', title=shown.title) }}{% endif %}"
-                class="flex-1 min-h-11 px-4 py-2 bg-shelf-accent text-white rounded-lg text-sm font-medium hover:bg-shelf-accent2 transition-colors">{{ add_word }}</button>
+                class="flex-1 min-h-11 px-4 py-2 bg-shelf-accent text-white rounded-lg text-sm hover:bg-shelf-accent2 transition-colors">{{ add_word }}</button>
         <button type="button" data-scan-check-cancel data-testid="scan-check-cancel"
                 aria-label="{{ _('Cancel: %(title)s', title=shown.title) }}"
                 class="flex-1 min-h-11 px-4 py-2 bg-shelf-hover text-shelf-text rounded-lg text-sm hover:bg-shelf-border transition-colors">{{ _('Cancel') }}</button>

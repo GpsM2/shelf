@@ -9,6 +9,7 @@
    The button label takes the singular up to one star ("Rate ½ star", "Rate 1 star")
    and the plural above it; the count passed to ngettext is that choice, not n.
    An empty star is an outline: in either theme it can be seen, and told from a full one. #}
+{% from "fragments/icon.html" import icon -%}
 {% set r = item.rating %}
 {# `id_prefix` keeps button ids unique where one page shows a card twice (a scan
    session). It rides in every button's hx-vals so the swapped-in control keeps it. #}
@@ -45,8 +46,8 @@
             hx-post="{{ base_path }}/api/items/{{ item.id }}/rating" hx-vals='{"rating": ""{{ pfx }}}'
             hx-target="closest [data-rating-control]" hx-swap="outerHTML"
             aria-label="{{ _('Clear rating') }}" title="{{ _('Clear rating') }}"
-            class="h-7 px-2 rounded-full text-xs text-shelf-muted hover:text-shelf-error transition-colors">
-        &times;
+            class="h-7 px-2 rounded-full text-shelf-muted hover:text-shelf-error transition-colors">
+        {{ icon("x", "size-4") }}
     </button>
     {% endif %}
 </div>

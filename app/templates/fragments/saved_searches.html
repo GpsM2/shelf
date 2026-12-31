@@ -63,9 +63,9 @@
                        value="{{ saved_typed if refused_here else row.name }}"
                        aria-label="{{ _('New name for %(name)s', name=row.name) }}"
                        {% if refused_here %}autofocus aria-invalid="true" aria-describedby="saved-searches-notice"{% endif %}
-                       class="min-w-0 max-w-full bg-shelf-bg border border-shelf-border rounded-lg px-3 py-1.5 text-sm text-shelf-text focus:ring-2 focus:ring-shelf-accent focus:border-transparent outline-hidden">
+                       class="min-w-0 max-w-full bg-shelf-bg border border-shelf-border rounded-lg px-3 py-2 text-sm text-shelf-text focus:ring-2 focus:ring-shelf-accent focus:border-transparent outline-hidden">
                 <button type="submit" aria-label="{{ _('Rename %(name)s', name=row.name) }}"
-                        class="border border-shelf-border text-shelf-muted hover:text-shelf-text rounded-lg px-3 py-1.5 text-sm transition-colors">{{ _('Rename') }}</button>
+                        class="border border-shelf-border text-shelf-muted hover:text-shelf-text rounded-lg px-4 py-2 text-sm transition-colors">{{ _('Rename') }}</button>
             </form>
         </details>
         <button type="button" data-testid="saved-search-delete-{{ row.id }}"
@@ -91,6 +91,6 @@
                class="min-w-0 max-w-full bg-shelf-bg border border-shelf-border rounded-lg px-3 py-2 text-sm text-shelf-text focus:ring-2 focus:ring-shelf-accent focus:border-transparent outline-hidden">
     </label>
     <button type="submit" data-testid="saved-searches-save"
-            class="bg-shelf-accent hover:bg-shelf-accent2 text-white rounded-lg px-4 py-2 text-sm font-medium transition-colors">{{ _('Save') }}</button>
+            class="bg-shelf-accent hover:bg-shelf-accent2 text-white rounded-lg px-4 py-2 text-sm transition-colors">{{ _('Save') }}</button>
 </form>
 {% endif %}

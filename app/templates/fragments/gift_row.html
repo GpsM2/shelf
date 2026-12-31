@@ -48,13 +48,13 @@
                 hx-post="{{ base_path }}/api/gifts/{{ item.id }}/claim"
                 hx-sync="this:drop"
                 hx-target="#gift-{{ item.id }}" hx-swap="outerHTML"
-                class="min-h-11 sm:min-h-0 px-3 py-1 rounded-lg text-xs font-medium bg-shelf-accent text-white hover:opacity-90">{{ _('Claim') }}</button>
+                class="min-h-11 sm:min-h-0 px-3 py-2 rounded-lg text-xs bg-shelf-accent text-white hover:opacity-90">{{ _('Claim') }}</button>
         {% elif item.claimed_by == me %}
         <button type="button" id="gift-action-{{ item.id }}" data-testid="gift-release" data-busy-keep-enabled
                 hx-post="{{ base_path }}/api/gifts/{{ item.id }}/release"
                 hx-sync="this:drop"
                 hx-target="#gift-{{ item.id }}" hx-swap="outerHTML"
-                class="min-h-11 sm:min-h-0 px-3 py-1 rounded-lg text-xs font-medium border border-shelf-border text-shelf-text hover:bg-shelf-border">{{ _('Release') }}</button>
+                class="min-h-11 sm:min-h-0 px-3 py-2 rounded-lg text-xs font-medium border border-shelf-border text-shelf-text hover:bg-shelf-border">{{ _('Release') }}</button>
         {% endif %}
         </span>
     </div>

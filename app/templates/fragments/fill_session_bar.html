@@ -13,7 +13,7 @@
         {% set left = fill_session.open_decisions %}
         <button type="button" hx-post="{{ base_path }}/api/shelf-fill/sessions/{{ fill_session.id }}/finish" hx-headers='{"X-Fill-Bar": "1"}' hx-target="#fill-session-list" hx-swap="outerHTML"
                 {% if left %}hx-confirm="{{ ngettext('Finish this session? %(num)s scan is still to decide.', 'Finish this session? %(num)s scans are still to decide.', left) }}"{% endif %}
-                class="px-3 py-1.5 bg-shelf-hover text-shelf-text rounded-lg text-sm hover:bg-shelf-border transition-colors" data-testid="fill-session-finish">{{ _('Finish') }}</button>
+                class="px-4 py-2 bg-shelf-hover text-shelf-text rounded-lg text-sm hover:bg-shelf-border transition-colors" data-testid="fill-session-finish">{{ _('Finish') }}</button>
         {% else %}
         <span class="text-xs text-shelf-muted">{{ _('finished') }}</span>
         {# Finish reloads the page, which drops its toast: the count left to

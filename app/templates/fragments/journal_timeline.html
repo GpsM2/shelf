@@ -98,7 +98,7 @@
                     {% if e.progress is not none %}<span data-testid="journal-entry-progress">{{ progress_words(e) }}</span>{% endif %}
                     {% if e.kind == 'quote' %}<span>{{ _('Quote') }}</span>{% endif %}
                 </div>
-                {% if e.body %}<p class="mt-1 text-sm text-shelf-text whitespace-pre-line wrap-anywhere{% if e.kind == 'quote' %} italic{% endif %}" data-testid="journal-entry-body">{{ e.body }}</p>{% endif %}
+                {% if e.body %}<p class="mt-1 text-sm text-shelf-text whitespace-pre-line wrap-anywhere" data-testid="journal-entry-body">{{ e.body }}</p>{% endif %}
                 {% if e.quote_ref %}<p class="mt-0.5 text-xs text-shelf-muted whitespace-pre-line wrap-anywhere" data-testid="journal-entry-ref">— {{ e.quote_ref }}</p>{% endif %}
                 <div class="mt-1 flex flex-wrap items-start gap-2 text-xs text-shelf-muted">
                     <details data-testid="journal-entry-edit"{% if err %} open{% endif %}>

@@ -52,7 +52,7 @@ def one_share_link(live_server):
     """One share link for the length of a test, then gone again.
 
     The live_server DB is session-scoped. A leftover link renders the Sharing
-    card's "Copied!" span on /settings, a second `span.text-shelf-success`
+    card's "Copied" span on /settings, a second `span.text-shelf-success`
     that later tests' strict locators trip over (G126).
     """
     token = "e2e-share-token"

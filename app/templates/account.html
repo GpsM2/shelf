@@ -160,7 +160,7 @@
                             <input type="text" readonly :value="created.token" aria-label="{{ _('API token') }}" x-ref="plaintext" @focus="selectPlaintext()" data-testid="api-token-plaintext"
                                    class="flex-1 min-w-0 bg-shelf-card border border-shelf-border rounded-lg px-3 py-2 text-xs font-mono text-shelf-text">
                             <button type="button" @click="copy()" data-testid="api-token-copy"
-                                    class="px-3 py-2 border border-shelf-border rounded-lg text-sm hover:bg-shelf-hover transition-colors"
+                                    class="px-4 py-2 border border-shelf-border rounded-lg text-sm hover:bg-shelf-hover transition-colors"
                                     x-text="copyLabel">{{ _('Copy') }}</button>
                         </div>
                     </div>
@@ -180,7 +180,7 @@
                                 </p>
                             </div>
                             <button type="button" @click="revoke(t.id, t.name)" :id="'token-revoke-' + t.id" :aria-labelledby="'token-revoke-' + t.id + ' token-name-' + t.id" data-testid="api-token-revoke"
-                                    class="px-3 py-1 text-xs border border-shelf-border rounded-lg text-shelf-muted hover:text-shelf-strong hover:bg-shelf-hover transition-colors">
+                                    class="px-3 py-2 text-xs border border-shelf-border rounded-lg text-shelf-muted hover:text-shelf-strong hover:bg-shelf-hover transition-colors">
                                 {{ _('Revoke') }}
                             </button>
                         </li>
@@ -214,7 +214,7 @@
                            class="basis-full sm:flex-1 min-w-0 bg-shelf-bg border border-shelf-border rounded-lg px-3 py-2 text-sm text-shelf-text focus:outline-hidden focus:border-shelf-accent focus:ring-1 focus:ring-shelf-accent">
 {% if feature_on('hardcover') %}
                                         <button type="button" @click="test()" :disabled="testing || !canTest" data-testid="account-hardcover-test"
-                            class="px-3 py-2 border border-shelf-border rounded-lg text-sm hover:bg-shelf-hover transition-colors disabled:opacity-50 whitespace-nowrap shrink-0">
+                            class="px-4 py-2 border border-shelf-border rounded-lg text-sm hover:bg-shelf-hover transition-colors disabled:opacity-50 whitespace-nowrap shrink-0">
                         <span x-show="!testing">{{ _('Test') }}</span>
                         <span x-show="testing">{{ _('Testing...') }}</span>
                     </button>
@@ -278,7 +278,7 @@
                            class="basis-full sm:flex-1 min-w-0 bg-shelf-bg border border-shelf-border rounded-lg px-3 py-2 text-sm text-shelf-text focus:outline-hidden focus:border-shelf-accent focus:ring-1 focus:ring-shelf-accent">
                     {% if feature_on('abs_sync') %}
                     <button type="button" @click="test()" :disabled="testing || !canTest" data-testid="account-abs-test"
-                            class="px-3 py-2 border border-shelf-border rounded-lg text-sm hover:bg-shelf-hover transition-colors disabled:opacity-50 whitespace-nowrap shrink-0">
+                            class="px-4 py-2 border border-shelf-border rounded-lg text-sm hover:bg-shelf-hover transition-colors disabled:opacity-50 whitespace-nowrap shrink-0">
                         <span x-show="!testing">{{ _('Test') }}</span>
                         <span x-show="testing">{{ _('Testing...') }}</span>
                     </button>
@@ -343,7 +343,7 @@
                            autocomplete="off" data-testid="account-notify-url"
                            class="basis-full sm:flex-1 min-w-0 bg-shelf-bg border border-shelf-border rounded-lg px-3 py-2 text-sm text-shelf-text focus:outline-hidden focus:border-shelf-accent focus:ring-1 focus:ring-shelf-accent">
                     <button type="button" @click="test()" :disabled="testing || !canTest" data-testid="account-notify-test"
-                            class="px-3 py-2 border border-shelf-border rounded-lg text-sm hover:bg-shelf-hover transition-colors disabled:opacity-50 whitespace-nowrap shrink-0">
+                            class="px-4 py-2 border border-shelf-border rounded-lg text-sm hover:bg-shelf-hover transition-colors disabled:opacity-50 whitespace-nowrap shrink-0">
                         <span x-show="!testing">{{ _('Test') }}</span>
                         <span x-show="testing">{{ _('Sending...') }}</span>
                     </button>

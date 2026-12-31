@@ -26,7 +26,7 @@ def test_the_series_page_has_a_name_of_its_own(admin_client, db, language, page,
     assert re.search(rf'<h1 class="text-2xl font-bold">{page} <span', text)
     assert re.search(rf'href="/series"[^>]*>(?:(?!</a>).)*\b{menu}\s*<', text, re.S)
     assert f"<title>Dune Saga — {page} — Shelf</title>" in admin_client.get("/series/Dune%20Saga").text
-    assert f"&larr; {page}</a>" in admin_client.get("/upcoming").text
+    assert f"</svg>{page}</a>" in admin_client.get("/upcoming").text
 
 
 @pytest.mark.parametrize("language, one, two, watched_one, watched_two", [

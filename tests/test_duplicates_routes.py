@@ -93,7 +93,7 @@ class TestPage:
         assert f'data-member-ids="{c},{d}"' in title
         assert f'value="{a}" data-dup-keep checked' in ident
         assert f'value="{b}" data-dup-keep checked' not in ident
-        assert 'data-dup-empty class="text-sm text-shelf-muted hidden"' in ident
+        assert 'data-dup-empty class="bg-shelf-card border border-shelf-border rounded-xl p-6 text-sm text-shelf-muted hidden"' in ident
         assert "more groups not shown" not in html
 
     def test_equal_chinese_titles_are_offered_and_another_is_not(self, admin_client, db):
@@ -106,7 +106,7 @@ class TestPage:
 
     def test_empty_lists_show_nothing_here(self, admin_client):
         html = admin_client.get("/duplicates").text
-        assert html.count('data-dup-empty class="text-sm text-shelf-muted"') == 2
+        assert html.count('data-dup-empty class="bg-shelf-card border border-shelf-border rounded-xl p-6 text-sm text-shelf-muted"') == 2
         assert "No pairs dismissed." in html
 
     def test_over_cap_line(self, admin_client, db, monkeypatch):

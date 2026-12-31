@@ -18,9 +18,8 @@ from tests.e2e.conftest import (
     assert_page_clean,
     assert_page_quiet,
     attach_page_guard,
-    insert_item,
-)
-from tests.e2e.test_browse_stale_filters import _change_sort, _chips, _open_filter_row
+    insert_item, keep_filters_open)
+from tests.e2e.test_browse_stale_filters import _change_sort, _chips
 from tests.e2e.test_saved_searches import _link, _open_panel, _save
 from tests.e2e.test_up_next import _hold, _wait_until
 
@@ -81,6 +80,7 @@ def _boot(server_factory, browser, viewport, *, flat=False, bin_books=0):
 
     ctx = browser.new_context(viewport=viewport)
     pg = attach_page_guard(ctx.new_page())
+    keep_filters_open(pg)
     pg.goto(f"{base}/login")
     pg.fill("input[name=username]", credentials["username"])
     pg.fill("input[name=password]", credentials["password"])
@@ -153,7 +153,6 @@ def _is_wide(pg, ids):
 def test_ticking_widens_the_grid_and_the_chip_unticks_it(server_factory, browser, viewport):
     base, ctx, pg, ids, _ = _boot(server_factory, browser, viewport)
     pg.goto(f"{base}/browse")
-    _open_filter_row(pg)
     expect(_cards(pg)).to_have_count(3)
     _choose(pg, ids["Garage"])
     expect(_cards(pg)).to_have_count(1)
@@ -328,7 +327,6 @@ def test_typing_during_a_search_cancels_it_and_the_box_is_not_left_busy(server_f
 def test_the_box_survives_a_sort_a_view_switch_a_reload_and_leaving(server_factory, browser, viewport):
     base, ctx, pg, ids, _ = _boot(server_factory, browser, viewport)
     pg.goto(f"{base}/browse")
-    _open_filter_row(pg)
     _choose(pg, ids["Garage"])
     _tick(pg)
     _is_wide(pg, ids)
@@ -347,20 +345,17 @@ def test_the_box_survives_a_sort_a_view_switch_a_reload_and_leaving(server_facto
         _is_wide(pg, ids)
 
     pg.reload()
-    _open_filter_row(pg)
     _is_wide(pg, ids)
 
     pg.locator("a[data-item-id]").first.click()
     pg.wait_for_url(re.compile(r"/item/\d+"))
     pg.go_back()
     pg.wait_for_url(re.compile(r"/browse\?"))
-    _open_filter_row(pg)
     _is_wide(pg, ids)
 
     # The tick above ran a swap, so the stored set holds it (G127).
     pg.goto(f"{base}/series")
     pg.goto(f"{base}/browse")
-    _open_filter_row(pg)
     _is_wide(pg, ids)
     _in_url(pg, True)
     _finish(pg, ctx)
@@ -578,7 +573,6 @@ def test_the_box_and_the_line_never_overflow_the_page(server_factory, browser):
     for width in WIDTHS:
         pg.set_viewport_size({"width": width, "height": 800})
         pg.goto(f"{base}/browse?location_filter={ids['Garage']}&include_sublocations=1")
-        _open_filter_row(pg)
         # Painted, not merely attached, before anything is measured (G42).
         expect(_box(pg)).to_be_visible()
         expect(pg.locator("#copies-here")).to_have_text("2 items, 3 copies here")

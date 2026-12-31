@@ -1,4 +1,5 @@
 {% extends "base.html" %}
+{% from "fragments/icon.html" import icon %}
 {% block title %}{{ item.title }} — Shelf{% endblock %}
 {% block head %}
 {% if feature_on('romm') %}
@@ -11,7 +12,7 @@
 {% block content %}
 <div class="max-w-4xl mx-auto">
     <!-- Back link -->
-    <a href="{{ base_path }}{{ back.path }}" class="text-shelf-muted hover:text-shelf-text text-sm mb-4 inline-block">&larr; {{ _(back.label) }}</a>
+    <a href="{{ base_path }}{{ back.path }}" class="inline-flex items-center gap-1.5 text-shelf-muted hover:text-shelf-text text-sm mb-4">{{ icon("arrow-left", "size-4") }}{{ _(back.label) }}</a>
 
     <div class="bg-shelf-card rounded-xl border border-shelf-border p-6">
         <div class="flex flex-col sm:flex-row gap-6">
@@ -34,7 +35,7 @@
                        nothing once a cover exists — it alone stays missing-only. #}
                     <button hx-post="{{ base_path }}/api/items/{{ item.id }}/retry-cover" hx-swap="none"
                             data-after-request="reload"
-                            class="text-xs px-3 py-1 bg-shelf-accent/20 text-shelf-accent2 rounded-sm hover:bg-shelf-accent/30 transition-colors">
+                            class="text-xs px-3 py-2 bg-shelf-accent/20 text-shelf-accent2 rounded-lg hover:bg-shelf-accent/30 transition-colors">
                         {{ _('Retry ISBN') if item.isbn else _('Retry ASIN') }}
                     </button>
                     {% endif %}
@@ -47,13 +48,13 @@
                 {% if item.media_type != 'puzzle' %}
                 <div class="flex flex-col gap-1 mt-2" data-testid="cover-controls">
                     <button hx-get="{{ base_path }}/api/items/{{ item.id }}/cover-search" hx-target="#cover-candidates" hx-swap="innerHTML"
-                            class="text-xs px-3 py-1 bg-shelf-accent/20 text-shelf-accent2 rounded-sm hover:bg-shelf-accent/30 transition-colors">
-                        {{ _('Find cover') }}
+                            class="inline-flex items-center justify-center gap-1.5 text-xs px-3 py-2 bg-shelf-accent/20 text-shelf-accent2 rounded-lg hover:bg-shelf-accent/30 transition-colors">
+                        {{ icon("image", "size-4") }}{{ _('Find cover') }}
                     </button>
                     {% if item.media_type == 'board_game' %}
                     {# Fills empty fields and a missing cover from BGG. #}
                     <button hx-post="{{ base_path }}/api/board-games/{{ item.id }}/refresh" hx-swap="none" data-testid="bgg-refresh"
-                            class="text-xs px-3 py-1 bg-shelf-accent/20 text-shelf-accent2 rounded-sm hover:bg-shelf-accent/30 transition-colors">
+                            class="text-xs px-3 py-2 bg-shelf-accent/20 text-shelf-accent2 rounded-lg hover:bg-shelf-accent/30 transition-colors">
                         {{ _('Update from BGG') }}
                     </button>
                     {% endif %}
@@ -66,7 +67,31 @@
             <!-- Metadata -->
             {# data-item-metadata: komga-item.js and romm-item.js add their button here. #}
             <div class="flex-1 min-w-0" data-item-metadata>
-                <h1 class="text-2xl font-bold mb-1 wrap-anywhere">{{ item.title }}{% if item.wishlisted %} <span class="px-1.5 py-0.5 rounded-sm text-[10px] font-medium dark bg-shelf-warning/90 text-black shrink-0 align-middle" data-testid="wishlist-badge">{{ _('Wishlist') }}</span>{% endif %}{% if item.visibility == 'private' %} <span class="px-1.5 py-0.5 rounded-sm text-[10px] font-medium bg-shelf-border text-shelf-text shrink-0 align-middle" data-testid="private-badge">{{ _('Private') }}</span>{% endif %}</h1>
+                <div class="flex flex-col sm:flex-row sm:items-start gap-2 sm:gap-4 mb-3 sm:mb-0">
+                <h1 class="flex-1 min-w-0 text-2xl font-bold mb-1 wrap-anywhere">{{ item.title }}{% if item.wishlisted %} <span class="px-1.5 py-0.5 rounded-sm text-[11px] font-medium dark bg-shelf-warning/90 text-black shrink-0 align-middle" data-testid="wishlist-badge">{{ _('Wishlist') }}</span>{% endif %}{% if item.visibility == 'private' %} <span class="px-1.5 py-0.5 rounded-sm text-[11px] font-medium bg-shelf-border text-shelf-text shrink-0 align-middle" data-testid="private-badge">{{ _('Private') }}</span>{% endif %}</h1>
+                {% if user and user.role in ('admin', 'editor') %}
+                <div class="flex gap-2 shrink-0" data-testid="item-actions">
+                    <a href="{{ base_path }}/item/{{ item.id }}/edit{% if back.key %}?from={{ back.key }}{% endif %}" title="{{ _('Edit') }}"
+                       class="inline-flex items-center justify-center size-10 rounded-lg transition-colors bg-shelf-accent text-white hover:bg-shelf-accent2">
+                        {{ icon("edit") }}<span class="sr-only">{{ _('Edit') }}</span>
+                    </a>
+                    {% if item.media_type in music_media_types and feature_on('music') %}
+                    <a href="{{ base_path }}/music/item/{{ item.id }}" title="{{ _('Music') }}"
+                       class="inline-flex items-center justify-center size-10 rounded-lg transition-colors border border-shelf-border text-shelf-text hover:bg-shelf-hover">
+                        {{ icon("music") }}<span class="sr-only">{{ _('Music') }}</span>
+                    </a>
+                    {% endif %}
+                    <a href="{{ base_path }}/scan?add=manual&from={{ item.id }}" title="{{ _('Add another like this') }}"
+                       class="inline-flex items-center justify-center size-10 rounded-lg transition-colors border border-shelf-border text-shelf-text hover:bg-shelf-hover">
+                        {{ icon("duplicate") }}<span class="sr-only">{{ _('Add another like this') }}</span>
+                    </a>
+                    <button hx-delete="{{ base_path }}/api/items/{{ item.id }}" hx-confirm="{{ _("Move '%(title)s' to Trash?", title=item.title) }}" hx-swap="none" data-after-request="goto-browse" title="{{ _('Delete') }}"
+                            class="inline-flex items-center justify-center size-10 rounded-lg transition-colors bg-shelf-error/20 text-shelf-error hover:bg-shelf-error/30">
+                        {{ icon("trash") }}<span class="sr-only">{{ _('Delete') }}</span>
+                    </button>
+                </div>
+                {% endif %}
+                </div>
                 {% if item.wishlisted and price_line and feature_on('price_alerts') %}<p class="text-sm text-shelf-muted mb-2" data-testid="list-price-line">{{ _('List price %(price)s', price=price_line.current|money) }}{% if price_line.stale %} {{ _('as of %(date)s', date=price_line.current_on) }}{% endif %}{% if price_line.was is not none %} &middot; {{ _('was %(price)s on %(date)s', price=price_line.was|money, date=price_line.was_on) }}{% endif %}</p>{% endif %}
                 {% if item.wishlisted and buy_links and feature_on('buy_links') %}<div class="mb-2" data-testid="buy-links">
                     <p class="text-sm"><span class="text-shelf-muted">{{ _('Buy:') }}</span>{% for l in buy_links %} <a href="{{ l.url }}" target="_blank" rel="noopener sponsored" data-testid="buy-link-{{ l.store }}" class="text-shelf-accent2 hover:text-shelf-accent transition-colors">{{ l.label }}</a>{% if not loop.last %} &middot;{% endif %}{% endfor %}</p>
@@ -156,7 +181,7 @@
 
                 {% if item.description %}
                 <div class="mb-6" x-data="{ expanded: false }">
-                    <h2 class="text-xs font-semibold uppercase tracking-wider text-shelf-muted mb-2">{{ _('Synopsis') }}</h2>
+                    <h2 class="text-sm font-medium text-shelf-muted mb-2">{{ _('Synopsis') }}</h2>
                     {% set clean_desc = item.description|strip_html %}
                     <div class="text-sm text-shelf-text leading-relaxed whitespace-pre-line"
                          :class="expanded ? '' : 'line-clamp-5'">{{ clean_desc }}</div>
@@ -171,7 +196,7 @@
                     <button @click="fetchSynopsis"
                             :disabled="fetching"
                             data-testid="fetch-synopsis"
-                            class="inline-flex items-center gap-1 px-3 py-1.5 bg-shelf-hover text-shelf-muted rounded-lg text-sm hover:bg-shelf-border hover:text-shelf-text transition-colors disabled:opacity-50">
+                            class="inline-flex items-center gap-1 px-4 py-2 bg-shelf-hover text-shelf-muted rounded-lg text-sm hover:bg-shelf-border hover:text-shelf-text transition-colors disabled:opacity-50">
                         <span x-show="!fetching">{{ _('Fetch synopsis') }}</span>
                         <span x-show="fetching">{{ _('Searching…') }}</span>
                     </button>
@@ -185,7 +210,7 @@
                     <button hx-post="{{ base_path }}/api/items/{{ item.id }}/fill-from-audible"
                             hx-target="#audnexus-fill-result" hx-swap="innerHTML" hx-disabled-elt="this"
                             data-testid="fill-from-audible"
-                            class="inline-flex items-center gap-1 px-3 py-1.5 bg-shelf-hover text-shelf-muted rounded-lg text-sm hover:bg-shelf-border hover:text-shelf-text transition-colors disabled:opacity-50">
+                            class="inline-flex items-center gap-1 px-4 py-2 bg-shelf-hover text-shelf-muted rounded-lg text-sm hover:bg-shelf-border hover:text-shelf-text transition-colors disabled:opacity-50">
                         {{ _('Fill details from Audible') }}
                     </button>
                     <div id="audnexus-fill-result"></div>
@@ -212,8 +237,8 @@
                 <!-- Audiobookshelf Playback -->
                 <div class="mb-4" data-testid="abs-playback">
                     <a href="{{ abs_url }}" target="_blank" rel="noopener"
-                       class="inline-flex items-center gap-1 px-3 py-1.5 bg-shelf-accent/20 text-shelf-accent2 rounded-lg text-sm hover:bg-shelf-accent/30 transition-colors">
-                        {% if item.media_type == 'ebook' %}&#128214; {{ _('Read on Audiobookshelf') }}{% else %}&#9654; {{ _('Listen on Audiobookshelf') }}{% endif %}
+                       class="inline-flex items-center gap-1 px-4 py-2 bg-shelf-accent/20 text-shelf-accent2 rounded-lg text-sm hover:bg-shelf-accent/30 transition-colors">
+                        {% if item.media_type == 'ebook' %}{{ icon("book", "size-4") }}{{ _('Read on Audiobookshelf') }}{% else %}{{ icon("play", "size-4") }}{{ _('Listen on Audiobookshelf') }}{% endif %}
                     </a>
                 </div>
                 {% endif %}
@@ -227,7 +252,7 @@
                 <div class="mb-4" x-data="hardcoverPush" data-item-id="{{ item.id }}">
                     <button @click="push"
                             :disabled="hcPushing"
-                            class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-sm transition-colors
+                            class="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg text-sm transition-colors
                                    {% if item.hardcover_user_book_id %}bg-shelf-success/20 text-shelf-success hover:bg-shelf-success/30
                                    {% else %}bg-shelf-accent/20 text-shelf-accent2 hover:bg-shelf-accent/30{% endif %}">
                         <span x-show="!hcPushing">{% if item.hardcover_user_book_id %}{{ _('Synced to Hardcover') }}{% else %}{{ _('Push to Hardcover') }}{% endif %}</span>
@@ -298,7 +323,7 @@
                         </p>
                         {% if user and user.role in ('admin', 'editor') %}
                         <form action="{{ base_path }}/api/checkouts/{{ current_checkout.id }}/checkin" method="post" class="mt-2">
-                            <button type="submit" class="px-3 py-1 bg-shelf-success/20 text-shelf-success rounded-sm text-xs hover:bg-shelf-success/30 transition-colors">
+                            <button type="submit" class="px-3 py-2 bg-shelf-success/20 text-shelf-success rounded-lg text-xs hover:bg-shelf-success/30 transition-colors">
                                 {{ _('Check In') }}
                             </button>
                         </form>
@@ -306,7 +331,7 @@
                     </div>
                     {% elif user and user.role in ('admin', 'editor') %}
                     <button type="button" @click="showLendForm = !showLendForm" :aria-expanded="showLendForm"
-                            class="px-3 py-1.5 bg-shelf-card border border-shelf-border text-shelf-muted rounded-lg text-xs hover:border-shelf-accent/50 transition-colors">
+                            class="px-3 py-2 bg-shelf-card border border-shelf-border text-shelf-muted rounded-lg text-xs hover:border-shelf-accent/50 transition-colors">
                         {{ _('Lend this item') }}
                     </button>
                     {% if borrowers %}
@@ -323,7 +348,7 @@
                                 <option value="30">{{ _('1 month') }}</option>
                                 <option value="0">{{ _('No due date') }}</option>
                             </select>
-                            <button type="submit" class="px-3 py-1 bg-shelf-accent text-white rounded-lg text-xs">{{ _('Check Out') }}</button>
+                            <button type="submit" class="px-3 py-2 bg-shelf-accent text-white rounded-lg text-xs">{{ _('Check Out') }}</button>
                         </form>
                     </div>
                     {% else %}
@@ -336,7 +361,7 @@
                         <input type="text" name="note" maxlength="500" placeholder="{{ _('Note (optional)') }}"
                                aria-label="{{ _('Note (optional)') }}"
                                class="bg-shelf-bg border border-shelf-border rounded-lg px-2 py-1 text-sm text-shelf-text">
-                        <button type="submit" class="px-3 py-1 bg-shelf-accent text-white rounded-lg text-xs">{{ _('Request to borrow') }}</button>
+                        <button type="submit" class="px-3 py-2 bg-shelf-accent text-white rounded-lg text-xs">{{ _('Request to borrow') }}</button>
                     </form>
                     {% endif %}
 
@@ -381,29 +406,6 @@
                     {% endif %}
                 </div>
                 {% endif %}
-
-                <!-- Actions -->
-                <div class="flex flex-wrap gap-3">
-                    {% if user and user.role in ('admin', 'editor') %}
-                    <a href="{{ base_path }}/item/{{ item.id }}/edit{% if back.key %}?from={{ back.key }}{% endif %}" class="px-4 py-2 bg-shelf-accent text-white rounded-lg text-sm hover:bg-shelf-accent2 transition-colors">
-                        {{ _('Edit') }}
-                    </a>
-                    {% if item.media_type in music_media_types and feature_on('music') %}
-                    <a href="{{ base_path }}/music/item/{{ item.id }}" class="px-4 py-2 bg-shelf-card border border-shelf-border text-shelf-text rounded-lg text-sm hover:bg-shelf-hover transition-colors">
-                        {{ _('Music') }}
-                    </a>
-                    {% endif %}
-                    <a href="{{ base_path }}/scan?add=manual&from={{ item.id }}" class="px-4 py-2 bg-shelf-card border border-shelf-border text-shelf-text rounded-lg text-sm hover:bg-shelf-hover transition-colors">
-                        {{ _('Add another like this') }}
-                    </a>
-                    {% endif %}
-                    {% if user and user.role in ('admin', 'editor') %}
-                    <button hx-delete="{{ base_path }}/api/items/{{ item.id }}" hx-confirm="{{ _("Move '%(title)s' to Trash?", title=item.title) }}" hx-swap="none" data-after-request="goto-browse"
-                            class="px-4 py-2 bg-shelf-error/20 text-shelf-error rounded-lg text-sm hover:bg-shelf-error/30 transition-colors">
-                        {{ _('Delete') }}
-                    </button>
-                    {% endif %}
-                </div>
 
                 <p class="mt-4 pt-4 border-t border-shelf-border text-xs text-shelf-muted" data-testid="record-footer">
                     {{ _('Added %(date)s', date=item.created_at[:10]) }} · {{ _('Updated %(date)s', date=item.updated_at[:10]) }}{% if item.source %} · {{ _('via %(source)s', source=source_label(item.source)) }}{% endif %}

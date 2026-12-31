@@ -12,7 +12,7 @@
             hx-post="{{ base_path }}/api/shelf-fill/sessions/{{ fill_session_id }}/defer"
             hx-target="closest .scan-result" hx-swap="outerHTML"
             hx-vals='{{ fill_snapshot|tojson }}'
-            class="px-3 py-1.5 bg-shelf-card border border-shelf-border text-shelf-text rounded-lg text-xs font-medium hover:border-shelf-accent transition-colors">
+            class="px-3 py-2 bg-shelf-card border border-shelf-border text-shelf-text rounded-lg text-xs hover:border-shelf-accent transition-colors">
         {{ _('Decide later') }}
     </button>
     <span class="text-xs text-shelf-muted">{{ _('keep the barcode in this session, file nothing') }}</span>

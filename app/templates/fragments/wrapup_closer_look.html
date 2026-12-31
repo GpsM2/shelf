@@ -68,7 +68,7 @@
             <dd><a href="{{ base_path }}/journal" class="text-shelf-accent hover:underline">{{ ngettext('%(num)d entry', '%(num)d entries', closer.journal.count) }}</a></dd>
             {% for quote in closer.journal.quotes %}
             <dd class="mt-3 border-l-2 border-shelf-border pl-3" data-testid="closer-quote">
-                <blockquote class="text-sm italic whitespace-pre-line wrap-anywhere line-clamp-4">{{ quote.body }}</blockquote>
+                <blockquote class="text-sm whitespace-pre-line wrap-anywhere line-clamp-4">{{ quote.body }}</blockquote>
                 <div class="mt-1 text-sm">{{ item_link(quote.item_id, quote.title) }}</div>
             </dd>
             {% endfor %}

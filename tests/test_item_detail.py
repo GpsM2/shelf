@@ -292,7 +292,7 @@ class TestReadingHistory:
         m = re.search(
             r"""<button[^>]*hx-vals='\{"status":"reading"\}'[^>]*>(.*?)</button>""", html, re.S)
         assert m, "no Reading button"
-        return m.group(1).strip()
+        return re.sub(r"<svg.*?</svg>", "", m.group(1), flags=re.S).strip()
 
     @pytest.mark.parametrize("media_type,again,doing", [
         ("book", "Read again", "Reading"),

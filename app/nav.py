@@ -38,6 +38,8 @@ _TAB_FEATURE = {tab: key for key, f in FEATURES.items() for tab in f.nav_tabs}
 # disclosure at its first member's position. Labels stay in `N_()` and are
 # translated by the template, never at module level.
 #
+# `icon: "<name>"` is a name from fragments/icon.html, drawn beside the label.
+#
 # `flag: "<user key>"` is one more condition, after the role: the tab shows
 # only when the resolved user dict carries that key truthy. It is read from
 # the per-request user (`auth.resolve_memberships`), never from the cached
@@ -46,40 +48,40 @@ _TAB_FEATURE = {tab: key for key, f in FEATURES.items() for tab in f.nav_tabs}
 NAV_GROUPS = {"explore": N_("Explore"), "tools": N_("Tools")}
 
 NAV_TABS = [
-    {"key": "browse", "label": N_("Browse"), "path": "/browse"},
-    {"key": "scan", "label": N_("Scan"), "path": "/scan", "roles": ("admin", "editor")},
-    {"key": "series", "label": N_("Series"), "path": "/series", "group": "explore"},
-    {"key": "music", "label": N_("Music"), "path": "/music", "group": "explore"},
-    {"key": "periodicals", "label": N_("Periodicals"), "path": "/periodicals",
+    {"key": "browse", "icon": "books", "label": N_("Browse"), "path": "/browse"},
+    {"key": "scan", "icon": "scan", "label": N_("Scan"), "path": "/scan", "roles": ("admin", "editor")},
+    {"key": "series", "icon": "series", "label": N_("Series"), "path": "/series", "group": "explore"},
+    {"key": "music", "icon": "music", "label": N_("Music"), "path": "/music", "group": "explore"},
+    {"key": "periodicals", "icon": "newspaper", "label": N_("Periodicals"), "path": "/periodicals",
      "group": "explore"},
-    {"key": "stats", "label": N_("Stats"), "path": "/stats", "group": "explore"},
-    {"key": "journal", "label": N_("Journal"), "path": "/journal",
+    {"key": "stats", "icon": "chart", "label": N_("Stats"), "path": "/stats", "group": "explore"},
+    {"key": "journal", "icon": "book", "label": N_("Journal"), "path": "/journal",
      "roles": ("admin", "editor", "viewer"), "group": "explore"},
-    {"key": "intake", "label": N_("Intake"), "path": "/intake", "roles": ("admin", "editor"),
+    {"key": "intake", "icon": "camera", "label": N_("Intake"), "path": "/intake", "roles": ("admin", "editor"),
      "requires": "vision", "group": "tools"},
-    {"key": "shelf-fill", "label": N_("Shelf Fill"), "path": "/shelf-fill",
+    {"key": "shelf-fill", "icon": "shelf", "label": N_("Shelf Fill"), "path": "/shelf-fill",
      "roles": ("admin", "editor"), "group": "tools"},
-    {"key": "trip", "label": N_("Trip list"), "path": "/trip",
+    {"key": "trip", "icon": "map", "label": N_("Trip list"), "path": "/trip",
      "roles": ("admin", "editor"), "group": "tools"},
-    {"key": "store", "label": N_("Store"), "path": "/store"},
-    {"key": "gifts", "label": N_("Gift ideas"), "path": "/gifts", "roles": ("viewer",),
+    {"key": "store", "icon": "bag", "label": N_("Store"), "path": "/store"},
+    {"key": "gifts", "icon": "gift", "label": N_("Gift ideas"), "path": "/gifts", "roles": ("viewer",),
      "flag": "can_see_wishlist"},
-    {"key": "discover", "label": N_("Discover"), "path": "/discover", "requires": "hardcover"},
-    {"key": "trash", "label": N_("Trash"), "path": "/trash", "roles": ("admin", "editor"),
+    {"key": "discover", "icon": "idea", "label": N_("Discover"), "path": "/discover", "requires": "hardcover"},
+    {"key": "trash", "icon": "trash", "label": N_("Trash"), "path": "/trash", "roles": ("admin", "editor"),
      "menu": "account", "heading": N_("Library")},
-    {"key": "labels", "label": N_("Labels"), "path": "/labels", "roles": ("admin", "editor"),
+    {"key": "labels", "icon": "tag", "label": N_("Labels"), "path": "/labels", "roles": ("admin", "editor"),
      "menu": "account", "heading": N_("Library")},
-    {"key": "audits", "label": N_("Audits"), "path": "/audits", "roles": ("admin", "editor"),
+    {"key": "audits", "icon": "audit", "label": N_("Audits"), "path": "/audits", "roles": ("admin", "editor"),
      "menu": "account", "heading": N_("Library")},
-    {"key": "borrow_requests", "label": N_("Borrow requests"), "path": "/borrow-requests",
+    {"key": "borrow_requests", "icon": "inbox", "label": N_("Borrow requests"), "path": "/borrow-requests",
      "roles": ("admin", "editor"), "menu": "account", "heading": N_("Library")},
-    {"key": "duplicates", "label": N_("Duplicates"), "path": "/duplicates", "roles": ("admin",),
+    {"key": "duplicates", "icon": "duplicate", "label": N_("Duplicates"), "path": "/duplicates", "roles": ("admin",),
      "menu": "account", "heading": N_("Library")},
     # Settings serves both the library's owner ("admin") and the server admin
     # (Households 2a); Logs is an instance duty, server admins only.
-    {"key": "settings", "label": N_("Settings"), "path": "/settings", "roles": ("admin",),
+    {"key": "settings", "icon": "settings", "label": N_("Settings"), "path": "/settings", "roles": ("admin",),
      "server_admin": True, "menu": "account", "heading": N_("Administration")},
-    {"key": "logs", "label": N_("Logs"), "path": "/logs", "roles": (), "server_admin": True,
+    {"key": "logs", "icon": "document", "label": N_("Logs"), "path": "/logs", "roles": (), "server_admin": True,
      "menu": "account", "heading": N_("Administration")},
 ]
 
@@ -262,6 +264,7 @@ def visible_tabs(user: dict | None) -> list[dict]:
         tabs.append({
             "key": tab["key"],
             "label": tab["label"],
+            "icon": tab["icon"],
             "path": tab["path"],
             "menu": tab.get("menu", ""),
             "heading": tab.get("heading", ""),

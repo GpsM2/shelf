@@ -1,4 +1,5 @@
 {% extends "base.html" %}
+{% from "fragments/icon.html" import icon %}
 {% block title %}{{ pgettext('page', 'Series') }} — Shelf{% endblock %}
 {% block content %}
 {% set can_edit = user and user.role in ('admin', 'editor') %}
@@ -11,8 +12,8 @@
         <a href="{{ base_path }}/upcoming" class="text-sm text-shelf-accent2 hover:underline" data-testid="upcoming-link">{{ _('Upcoming releases') }}</a>
         {% if can_edit %}
         <button type="button" hx-post="{{ base_path }}/api/series/watch-all" hx-swap="none"
-                class="px-3 py-1.5 bg-shelf-card border border-shelf-border text-shelf-muted rounded-lg text-xs hover:text-shelf-text hover:border-shelf-accent/50 transition-colors"
-                data-testid="watch-all">{{ _('Watch all complete series') }}</button>
+                class="inline-flex items-center gap-1.5 px-3 py-2 bg-shelf-card border border-shelf-border text-shelf-muted rounded-lg text-xs hover:text-shelf-text hover:border-shelf-accent/50 transition-colors"
+                data-testid="watch-all">{{ icon("eye", "size-4") }}{{ _('Watch all complete series') }}</button>
         {% endif %}
     </div>
     {% endif %}
@@ -21,8 +22,8 @@
 {% if series_list or q %}
 <form method="get" action="{{ base_path }}/series" class="flex flex-wrap items-center gap-2 mb-4" role="search" data-testid="series-search-form">
     <input type="search" name="q" value="{{ q }}" maxlength="1000" placeholder="{{ _('Search series') }}" aria-label="{{ _('Search series') }}"
-           class="px-3 py-1.5 bg-shelf-card border border-shelf-border rounded-lg text-sm w-64 max-w-full" data-testid="series-search">
-    <button type="submit" class="px-3 py-1.5 bg-shelf-card border border-shelf-border text-shelf-muted rounded-lg text-sm hover:text-shelf-text hover:border-shelf-accent/50 transition-colors" data-testid="series-search-submit">{{ _('Search') }}</button>
+           class="px-3 py-2 bg-shelf-card border border-shelf-border rounded-lg text-sm flex-1 min-w-0 sm:flex-none sm:w-64" data-testid="series-search">
+    <button type="submit" class="inline-flex items-center gap-1.5 px-4 py-2 bg-shelf-card border border-shelf-border text-shelf-muted rounded-lg text-sm hover:text-shelf-text hover:border-shelf-accent/50 transition-colors" data-testid="series-search-submit">{{ icon("search", "size-4") }}{{ _('Search') }}</button>
     {% if q %}<a href="{{ base_path }}/series" class="text-sm text-shelf-accent2 hover:underline" data-testid="series-search-clear">{{ _('Clear') }}</a>{% endif %}
 </form>
 {% if q %}
@@ -46,13 +47,13 @@
 <div class="flex items-center gap-2 mb-4" data-testid="series-filter">
     <button @click="setFilter('all')" data-testid="filter-all"
             :class="filter === 'all' ? 'bg-shelf-accent/20 text-shelf-accent2' : 'text-shelf-muted hover:text-shelf-text'"
-            class="px-3 py-1 rounded-lg text-xs border border-shelf-border transition-colors">{{ _('All') }}</button>
+            class="px-3 py-2 rounded-lg text-xs border border-shelf-border transition-colors">{{ _('All') }}</button>
     <button @click="setFilter('complete')" data-testid="filter-complete"
             :class="filter === 'complete' ? 'bg-shelf-accent/20 text-shelf-accent2' : 'text-shelf-muted hover:text-shelf-text'"
-            class="px-3 py-1 rounded-lg text-xs border border-shelf-border transition-colors">{{ _('Complete') }}</button>
+            class="px-3 py-2 rounded-lg text-xs border border-shelf-border transition-colors">{{ _('Complete') }}</button>
     <button @click="setFilter('incomplete')" data-testid="filter-incomplete"
             :class="filter === 'incomplete' ? 'bg-shelf-accent/20 text-shelf-accent2' : 'text-shelf-muted hover:text-shelf-text'"
-            class="px-3 py-1 rounded-lg text-xs border border-shelf-border transition-colors">{{ _('Incomplete') }}</button>
+            class="px-3 py-2 rounded-lg text-xs border border-shelf-border transition-colors">{{ _('Incomplete') }}</button>
 </div>
 {% endif %}
 
@@ -76,11 +77,11 @@
                     <img src="{{ base_path }}/{{ item.cover_path }}" alt="" class="w-20 h-30 object-cover rounded-lg border border-shelf-border group-hover:border-shelf-accent/50" style="height:120px" loading="lazy">
                     {% else %}
                     <div class="w-20 bg-shelf-hover rounded-lg border border-shelf-border flex items-center justify-center p-1" style="height:120px">
-                        <span class="text-[10px] text-shelf-muted text-center leading-tight">{{ item.title[:40] }}</span>
+                        <span class="text-[11px] text-shelf-muted text-center leading-tight">{{ item.title[:40] }}</span>
                     </div>
                     {% endif %}
                     {% if item.wishlisted %}
-                    <span class="absolute bottom-1 left-1 dark bg-shelf-warning/90 text-black text-[9px] px-1 rounded-sm font-medium">{{ _('Wishlist') }}</span>
+                    <span class="absolute bottom-1 left-1 dark bg-shelf-warning/90 text-black text-[11px] px-1 rounded-sm font-medium">{{ _('Wishlist') }}</span>
                     {% endif %}
                 </div>
             </a>

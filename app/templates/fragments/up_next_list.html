@@ -1,3 +1,4 @@
+{% from "fragments/icon.html" import icon -%}
 {#- The Up Next list: the page includes it, and both actions answer it. Expects
     `rows` (`up_next.listing`). An answer may also pass `gone` (the item was not
     in the queue), `focus_heading` and `focus_remove` (an item id).
@@ -23,7 +24,7 @@
         hx-sync="#up-next-actions:drop" hx-target="#up-next-list" hx-swap="outerHTML focus-scroll:true"
         {% endif %}{% if name == 'remove' and focus_remove == row.id %}autofocus{% endif %}
 
-        class="inline-flex items-center justify-center min-h-11 sm:min-h-0 px-3 py-1.5 rounded-lg text-xs transition-colors {% if name == 'remove' %}bg-shelf-error/20 text-shelf-error hover:bg-shelf-error/30{% else %}bg-shelf-hover text-shelf-text hover:bg-shelf-border aria-disabled:opacity-50 aria-disabled:cursor-not-allowed aria-disabled:hover:bg-shelf-hover{% endif %}">{{ label }}</button>
+        class="inline-flex items-center justify-center gap-1.5 min-h-11 sm:min-h-0 px-3 py-2 rounded-lg text-xs transition-colors {% if name == 'remove' %}bg-shelf-error/20 text-shelf-error hover:bg-shelf-error/30{% else %}bg-shelf-hover text-shelf-text hover:bg-shelf-border aria-disabled:opacity-50 aria-disabled:cursor-not-allowed aria-disabled:hover:bg-shelf-hover{% endif %}">{{ icon({'up': 'arrow-up', 'down': 'arrow-down', 'top': 'to-top', 'remove': 'x'}[name], "size-4") }}{{ label }}</button>
 {%- endmacro -%}
 <section id="up-next-list" data-testid="up-next-list" aria-labelledby="up-next-heading">
     <h1 id="up-next-heading" tabindex="-1"{% if focus_heading %} autofocus{% endif %} class="text-2xl font-bold mb-6">{{ _('Up next') }}</h1>
@@ -59,7 +60,7 @@
         {% endfor %}
     </ol>
     {% else %}
-    <div class="text-sm text-shelf-muted" data-testid="up-next-empty">
+    <div class="bg-shelf-card border border-shelf-border rounded-xl p-6 text-sm text-shelf-muted" data-testid="up-next-empty">
         <p>{{ _('Nothing is queued. Open a book, film or game and choose Add to Up Next.') }}</p>
         <a href="{{ base_path }}/browse" class="inline-block mt-2 text-shelf-accent2 hover:underline" data-testid="up-next-browse">{{ _('Browse') }}</a>
     </div>

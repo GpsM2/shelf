@@ -38,7 +38,7 @@
                         @click="addBook($event)"
                         data-book='{{ book|tojson }}'
                         :disabled="adding"
-                        class="px-3 py-1 bg-shelf-accent/20 text-shelf-accent2 rounded-sm text-xs hover:bg-shelf-accent/30 transition-colors disabled:opacity-50">
+                        class="px-3 py-2 bg-shelf-accent/20 text-shelf-accent2 rounded-lg text-xs hover:bg-shelf-accent/30 transition-colors disabled:opacity-50">
                     <span x-show="!adding">{{ _('Add to Wishlist') }}</span>
                     <span x-show="adding">{{ _('Adding...') }}</span>
                 </button>

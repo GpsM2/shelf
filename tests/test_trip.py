@@ -695,7 +695,7 @@ def test_show_all_suggestions_drops_the_words_and_keeps_the_ticks(editor_client,
     page = _search(editor_client, "gamma", a)
     form = re.search(r'<form method="get".*?</form>', page, re.S)[0]
     # Search stays the first submit button, so Enter in the field still searches (G116).
-    submits = re.findall(r'<button type="submit"[^>]*>([^<]*)<', form)
+    submits = [re.sub(r"<[^>]*>", "", b) for b in re.findall(r'<button type="submit"[^>]*>(.*?)</button>', form, re.S)]
     assert submits == ["Search", "Show all suggestions"] and 'name="all" value="1"' in form
     page = editor_client.get("/trip", params={"plan": "1", "q": "gamma", "item_ids": [a], "all": "1"}).text
     assert _picks(page) == [(a, True), (c, False), (b, False)]

@@ -981,7 +981,7 @@
     // --- Camera -----------------------------------------------------------
 
     function toggleCamera() {
-        var btn = $('camera-toggle');
+        var label = $('camera-toggle-label');
         var readerEl = $('reader');
         var zxingEl = $('store-zxing-container');
         if (scanner) {
@@ -989,7 +989,7 @@
                 scanner = null;
                 readerEl.classList.add('hidden');
                 zxingEl.classList.add('hidden');
-                btn.textContent = t('Scan with Camera');
+                label.textContent = t('Scan with Camera');
             });
             return;
         }
@@ -1007,11 +1007,11 @@
         });
         var activeEl = scanner.engine === 'zxing' ? zxingEl : readerEl;
         activeEl.classList.remove('hidden');
-        btn.textContent = t('Stop Camera');
+        label.textContent = t('Stop Camera');
         scanner.start().catch(function () {
             readerEl.classList.add('hidden');
             zxingEl.classList.add('hidden');
-            btn.textContent = t('Scan with Camera');
+            label.textContent = t('Scan with Camera');
             scanner = null;
             var note = $('verdict-note');
             var card = $('verdict');

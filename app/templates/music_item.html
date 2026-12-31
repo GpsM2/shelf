@@ -1,9 +1,10 @@
 {% extends "base.html" %}
+{% from "fragments/icon.html" import icon %}
 {% block title %}{{ item.title }} — {{ _('Music') }} — Shelf{% endblock %}
 {% block content %}
 <div>
     <div class="mb-4">
-        <a href="{{ base_path }}/music" class="text-sm text-shelf-muted hover:text-shelf-text">&larr; {{ _('Back to music') }}</a>
+        <a href="{{ base_path }}/music" class="inline-flex items-center gap-1.5 text-sm text-shelf-muted hover:text-shelf-text">{{ icon("arrow-left", "size-4") }}{{ _('Back to music') }}</a>
     </div>
     {# The router sends a boolean; the sentence lives here (G58). #}
     {% if restored %}
@@ -36,10 +37,10 @@
                         {% if item.authors %}<p class="text-shelf-accent2 mt-1 wrap-anywhere">{{ item.authors }}</p>{% endif %}
                     </div>
                     <div class="flex flex-wrap gap-2">
-                        <a href="{{ base_path }}/item/{{ item.id }}" class="px-3 py-2 bg-shelf-bg border border-shelf-border rounded-lg text-sm text-shelf-muted hover:text-shelf-text">{{ _('Catalogue item') }}</a>
+                        <a href="{{ base_path }}/item/{{ item.id }}" class="inline-flex items-center gap-1.5 px-4 py-2 bg-shelf-bg border border-shelf-border rounded-lg text-sm text-shelf-muted hover:text-shelf-text">{{ icon("document", "size-4") }}{{ _('Catalogue item') }}</a>
                         {% if release and release.musicbrainz_release_id and user and user.role in ('admin', 'editor') %}
                         <form method="post" action="{{ base_path }}/api/music/items/{{ item.id }}/refresh" data-busy-submit>
-                            <button type="submit" class="px-3 py-2 bg-shelf-accent text-white rounded-lg text-sm">{{ _('Refresh metadata') }}</button>
+                            <button type="submit" class="inline-flex items-center gap-1.5 px-4 py-2 bg-shelf-accent text-white rounded-lg text-sm">{{ icon("refresh", "size-4") }}{{ _('Refresh metadata') }}</button>
                         </form>
                         {% endif %}
                     </div>

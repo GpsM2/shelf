@@ -36,7 +36,7 @@
   way. The datalist suggests; it does not constrain.
 #}
 <div id="item-copies" class="col-span-2 border border-shelf-border rounded-lg p-3 bg-shelf-bg/40">
-    <p class="text-xs font-semibold uppercase tracking-wider text-shelf-muted mb-2">
+    <p class="text-sm font-medium text-shelf-muted mb-2">
         {{ _('Copy #%(n)s', n=copy.copy_number) }}{% if copy.is_primary %} · {{ _('primary') }}{% endif %}
     </p>
     <form hx-post="{{ base_path }}/api/items/{{ item_id }}/copies/{{ copy.id }}"
@@ -93,7 +93,7 @@
             <button type="button" data-testid="assign-copy-code"
                     hx-post="{{ base_path }}/api/items/{{ item_id }}/copies/{{ copy.id }}/assign-code"
                     hx-target="#item-copies" hx-swap="outerHTML"
-                    class="mt-1 px-2 py-1 bg-shelf-card border border-shelf-border text-shelf-text rounded-lg text-xs hover:bg-shelf-hover transition-colors">{{ _('Assign code') }}</button>
+                    class="mt-1 px-3 py-2 bg-shelf-card border border-shelf-border text-shelf-text rounded-lg text-xs hover:bg-shelf-hover transition-colors">{{ _('Assign code') }}</button>
             {%- endif %}
             <p class="text-xs text-shelf-muted mt-1">{{ _('Scanned by Shelf Fill and every Scan mode to act on this exact copy.') }}</p>
         </div>
@@ -111,20 +111,20 @@
         </div>
         <div class="sm:col-span-2 flex flex-wrap items-center gap-2">
             <button type="submit" data-testid="save-copy"
-                    class="px-3 py-1 bg-shelf-accent/20 text-shelf-accent2 rounded-lg text-xs hover:bg-shelf-accent/30 transition-colors">{{ _('Save') }}</button>
+                    class="px-3 py-2 bg-shelf-accent/20 text-shelf-accent2 rounded-lg text-xs hover:bg-shelf-accent/30 transition-colors">{{ _('Save') }}</button>
             <button type="button" data-testid="cancel-copy"
                     hx-get="{{ base_path }}/api/items/{{ item_id }}/copies?copy={{ copy.id }}"
                     hx-target="#item-copies" hx-swap="outerHTML"
-                    class="px-3 py-1 bg-shelf-card border border-shelf-border text-shelf-text rounded-lg text-xs hover:bg-shelf-hover transition-colors">{{ _('Cancel') }}</button>
+                    class="px-3 py-2 bg-shelf-card border border-shelf-border text-shelf-text rounded-lg text-xs hover:bg-shelf-hover transition-colors">{{ _('Cancel') }}</button>
             <button type="button" data-testid="copy-left-{{ copy.id }}"
                     hx-get="{{ base_path }}/api/items/{{ item_id }}/copies/{{ copy.id }}/departure"
                     hx-target="#item-copies" hx-swap="outerHTML"
-                    class="px-3 py-1 bg-shelf-card border border-shelf-border text-shelf-text rounded-lg text-xs hover:bg-shelf-hover transition-colors ml-auto">{{ _('This copy has left…') }}</button>
+                    class="px-3 py-2 bg-shelf-card border border-shelf-border text-shelf-text rounded-lg text-xs hover:bg-shelf-hover transition-colors ml-auto">{{ _('This copy has left…') }}</button>
             <button type="button" data-testid="remove-copy"
                     hx-delete="{{ base_path }}/api/items/{{ item_id }}/copies/{{ copy.id }}"
                     hx-sync="#related-media-actions:queue all" hx-target="#item-copies" hx-swap="outerHTML"
                     hx-confirm="{{ _('Move copy #%(number)s to Trash? Restore it from Trash to get it back.', number=copy.copy_number) }}"
-                    class="px-3 py-1 bg-shelf-error/20 text-shelf-error rounded-lg text-xs hover:bg-shelf-error/30 transition-colors">{{ _('Remove copy') }}</button>
+                    class="px-3 py-2 bg-shelf-error/20 text-shelf-error rounded-lg text-xs hover:bg-shelf-error/30 transition-colors">{{ _('Remove copy') }}</button>
         </div>
     </form>
 </div>

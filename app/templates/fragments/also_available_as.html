@@ -21,9 +21,9 @@
             {% endif %}
             {% if row.title %}<span class="min-w-0 wrap-anywhere">{{ row.title }}</span>{% endif %}
             {% if row.wishlisted %}
-            <span class="px-1.5 py-0.5 rounded-sm text-[10px] font-medium bg-shelf-border text-shelf-text" data-testid="edition-wishlist">{{ _('Wishlist') }}</span>
+            <span class="px-1.5 py-0.5 rounded-sm text-[11px] font-medium bg-shelf-border text-shelf-text" data-testid="edition-wishlist">{{ _('Wishlist') }}</span>
             {% elif not row.owned %}
-            <span class="px-1.5 py-0.5 rounded-sm text-[10px] font-medium bg-shelf-border text-shelf-text" data-testid="edition-not-owned">{{ _('Not owned') }}</span>
+            <span class="px-1.5 py-0.5 rounded-sm text-[11px] font-medium bg-shelf-border text-shelf-text" data-testid="edition-not-owned">{{ _('Not owned') }}</span>
             {% endif %}
         </p>
         {#- The current row always has its places target, so this line exists

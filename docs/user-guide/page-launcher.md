@@ -1,7 +1,6 @@
 # Go to page
 
-Use **Go to page** in the navigation bar, or Ctrl/Cmd+K when not editing text.
-On a screen narrower than 1280 pixels the button is an icon of four squares.
+Use **Go to page** (four squares) in the navigation bar, or Ctrl/Cmd+K when not editing text.
 Type part of a page's displayed name to filter the navigation already available
 to your account. Nothing is searched online or saved in browser/server storage.
 

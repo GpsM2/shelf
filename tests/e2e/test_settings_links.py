@@ -1,5 +1,4 @@
 """E2E: a link can open a Settings tab and bring one field on it into focus."""
-import re
 
 import pytest
 from playwright.sync_api import expect
@@ -18,8 +17,7 @@ TAB_KEY = "shelf_settings_tab"
 
 
 def _tab_is_open(pg, name):
-    # The open tab's button carries the accent border; the others only on hover.
-    expect(pg.locator(f'[data-testid="tab-{name}"]')).to_have_class(re.compile(r"(^| )border-shelf-accent/40"))
+    expect(pg.locator(f'[data-testid="tab-{name}"]')).to_have_attribute("aria-pressed", "true")
 
 
 @VIEWPORTS

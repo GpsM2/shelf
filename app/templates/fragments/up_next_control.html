@@ -21,7 +21,7 @@
         <button type="button" id="up-next-toggle" data-testid="up-next-toggle" data-busy-keep-enabled
                 hx-post="{{ base_path }}/api/items/{{ item.id }}/up-next" hx-vals='{"queued": "{{ 0 if up_next.queued else 1 }}"}'
                 hx-sync="#up-next-control:drop" hx-target="#up-next-control" hx-swap="innerHTML"
-                class="inline-flex items-center justify-center min-h-11 sm:min-h-0 px-3 py-1.5 rounded-lg text-xs transition-colors bg-shelf-hover text-shelf-text hover:bg-shelf-border">
+                class="inline-flex items-center justify-center min-h-11 sm:min-h-0 px-3 py-2 rounded-lg text-xs transition-colors bg-shelf-hover text-shelf-text hover:bg-shelf-border">
             {{- _('Remove from Up Next') if up_next.queued else _('Add to Up Next') -}}
         </button>
     </div>

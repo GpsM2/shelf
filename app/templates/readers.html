@@ -10,7 +10,7 @@
         <p class="text-sm text-shelf-muted mt-1">{{ _('People whose reading you record for them, such as children.') }}</p>
     </div>
 
-    <section id="sharing-readers" data-testid="sharing-readers-card"
+    <section id="sharing-readers" class="[&_h2]:sr-only" data-testid="sharing-readers-card"
              hx-get="{{ base_path }}/api/library/readers" hx-trigger="readers-changed from:body"
              hx-target="#sharing-readers" hx-swap="innerHTML">
         {% include "fragments/sharing_readers.html" %}

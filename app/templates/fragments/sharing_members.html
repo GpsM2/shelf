@@ -48,7 +48,7 @@
             <select id="role-{{ m.id }}" name="role" data-testid="sharing-role"
                     hx-post="{{ base_path }}/api/library/members/{{ m.id }}/role" hx-trigger="change"
                     hx-target="#sharing-members" hx-swap="innerHTML"
-                    class="bg-shelf-bg border border-shelf-border rounded-lg px-2 py-1.5 text-sm">
+                    class="bg-shelf-bg border border-shelf-border rounded-lg px-2 py-2 text-sm">
                 {% for r in roles %}
                 <option value="{{ r }}" {% if r == m.role %}selected{% endif %}>{{ _(role_labels[r]) }}</option>
                 {% endfor %}
@@ -57,7 +57,7 @@
                     hx-post="{{ base_path }}/api/library/members/{{ m.id }}/remove"
                     hx-confirm="{{ _('Remove %(name)s from this library?', name=m.display_name) }}"
                     hx-target="#sharing-members" hx-swap="innerHTML"
-                    class="px-3 py-1.5 border border-shelf-border rounded-lg text-sm text-shelf-muted hover:text-shelf-strong hover:bg-shelf-hover transition-colors">{{ _('Remove') }}</button>
+                    class="px-4 py-2 border border-shelf-border rounded-lg text-sm text-shelf-muted hover:text-shelf-strong hover:bg-shelf-hover transition-colors">{{ _('Remove') }}</button>
         </div>
     </li>
     {% endfor %}
